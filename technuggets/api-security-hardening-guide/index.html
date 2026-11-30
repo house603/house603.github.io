@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><title>API Security Hardening in Production | HOUSE603</title><link rel="canonical" href="https://house603.com/technuggets/api-security-hardening-guide/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Omobolade Odeniyi, HOUSE603 Ventures"><meta name="keywords" content="API security hardening, BOLA IDOR prevention, nginx rate limiting config, JWT verification pitfalls, OWASP API Top 10, schema validation, mTLS"><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta property="og:type" content="article"><meta property="og:url" content="https://house603.com/technuggets/api-security-hardening-guide/"><meta property="og:title" content="API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation"><meta property="og:description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation"><meta name="twitter:description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../../styles.css?v=marq603"><link rel="stylesheet" href="../../article.css?v=sand603"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});try{if(JSON.parse(localStorage.getItem('h6_consent'))==='all')gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><title>API Security Hardening in Production | HOUSE603</title><link rel="canonical" href="https://house603.com/technuggets/api-security-hardening-guide/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Omobolade Odeniyi, HOUSE603 Ventures"><meta name="keywords" content="API security hardening, BOLA IDOR prevention, nginx rate limiting config, JWT verification pitfalls, OWASP API Top 10, schema validation, mTLS"><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta property="og:type" content="article"><meta property="og:url" content="https://house603.com/technuggets/api-security-hardening-guide/"><meta property="og:title" content="API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation"><meta property="og:description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation"><meta name="twitter:description" content="Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../../styles.css?v=qa603"><link rel="stylesheet" href="../../article.css?v=qa603"><link rel="alternate" type="application/atom+xml" title="HOUSE603 Engineering Field Notes" href="https://house603.com/feed.xml"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','ads_data_redaction',true);window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
 <div id="prog" class="prog"></div><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
 <nav class="bar" id="nav"><a href="../../index.html" aria-label="HOUSE603 home"><img class="logo" src="../../logo.png" alt="HOUSE603"></a><ul id="menu"><li><a href="../../index.html">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../services.html">Services</a></li><li><a href="../../articles/index.html" class="active">Articles</a></li><li><a href="../../contact.html">Contact</a></li><li><a href="#" class="navcta" data-cta>Work with us</a></li></ul><button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 
@@ -7,7 +7,7 @@
   <span class="kicker">Web Architecture</span>
   <h1>API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation</h1>
   <div class="byline"><span class="avatar">OO</span><span class="who"><b><a href="../../about.html#leadership" style="color:inherit;text-decoration:none">Omobolade Odeniyi</a></b><span>Lead Contributor, HOUSE603 &middot; ISO/IEC 27001, 27701, 42001</span></span></div>
-  <div class="meta-line">Published 14 Nov 2026 &middot; 8 min read</div>
+  <div class="meta-line">Published 14 Nov 2026 &middot; Updated 30 Nov 2026 &middot; 8 min read</div>
 
   <aside class="quick-answer"><div class="qa-label">Quick answer</div><p>Most production API breaches do not involve exotic zero-day exploits against TLS; they abuse missing object-level authorization checks (BOLA/IDOR), unthrottled authentication endpoints, overly permissive JSON deserialisation, or unvalidated webhook signatures. Hardening an API reliably means combining edge traffic shaping at nginx/Cloudflare with strict ownership predicates inside every data-layer query.</p></aside>
 
@@ -15,7 +15,9 @@
 <p>Modern web platforms increasingly isolate presentation onto fast static edges while keeping state, billing, and business mutations behind REST or GraphQL APIs. That separation dramatically shrinks the HTML attack surface, yet concentrates almost every critical data-protection obligation squarely onto your API endpoints.</p>
     <p>Across real security reviews, API vulnerabilities rarely look like Hollywood cryptography breaks. Instead, attackers exploit predictable object identifiers, missing rate limits on OTP and login routes, overly broad ORM field binding, or weak webhook verification. Here is a defence-in-depth hardening checklist engineers can implement without re-architecting their stack.</p>
 
-    <h2>1. Close Object-Level Authorization Gaps (BOLA / IDOR) at the Query Layer</h2>
+    <nav class="toc-box" aria-label="Table of contents"><div class="toc-label">On this page</div><ol><li><a href="#s1"><span class="toc-num">01.</span><span>Close Object-Level Authorization Gaps (BOLA / IDOR) at the Query Layer</span></a></li><li><a href="#s2"><span class="toc-num">02.</span><span>Deploy Two-Tier Rate Limiting at the Edge &amp; Reverse Proxy</span></a></li><li><a href="#s3"><span class="toc-num">03.</span><span>Reject Unknown Properties with Strict Schema Validation</span></a></li><li><a href="#s4"><span class="toc-num">04.</span><span>Verify Outbound &amp; Inbound Webhooks Cryptographically</span></a></li><li><a href="#s5"><span class="toc-num">05.</span><span>Lock Down Error Payloads and CORS Policies</span></a></li></ol></nav>
+
+    <h2 id="s1">1. Close Object-Level Authorization Gaps (BOLA / IDOR) at the Query Layer</h2>
     <p>Checking that a request carries a valid session cookie or JWT only proves <em>authentication</em> (who the caller is). It says nothing about <em>authorization</em> (whether that caller owns the target record). Under pressure to ship CRUD endpoints quickly, developers routinely write lookups using only the resource primary key:</p>
     <pre><code>-- Fragile: fetches any customer invoice if the ID is guessed or enumerated
 SELECT * FROM invoices WHERE id = $1;
@@ -24,7 +26,79 @@ SELECT * FROM invoices WHERE id = $1;
 SELECT * FROM invoices WHERE id = $1 AND organization_id = $2;</code></pre>
     <p>Never trust an <code>organization_id</code> or <code>user_id</code> submitted inside the HTTP request body or query string when querying tenant resources. Derive the tenant context exclusively from the verified server-side session or cryptographically signed token claim, and bind it inside the repository or ORM helper so no developer can accidentally omit the scope.</p>
 
-    <h2>2. Deploy Two-Tier Rate Limiting at the Edge &amp; Reverse Proxy</h2>
+    <figure>
+      <svg viewBox="0 0 820 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Defense-in-depth API security pipeline showing nginx rate limiting, strict schema validation, JWT algorithm pinning, and tenant-scoped SQL queries.">
+        <style>
+          .d-t{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#F3EEE4}
+          .d-s{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#C7BFB1}
+          .d-m{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#8B8375;letter-spacing:0.4px}
+          .d-r{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#EE6E1E;letter-spacing:0.8px}
+          .d-g{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#9fd39f;letter-spacing:0.8px}
+        </style>
+        <rect width="820" height="416" rx="16" fill="#141210" stroke="#252321" stroke-width="1.5"/>
+        <text class="d-r" x="32" y="38" font-size="10.5" font-weight="700">PRODUCTION HTTP API DEFENSE-IN-DEPTH PIPELINE</text>
+        <text class="d-s" x="32" y="58" font-size="12.5">Four Mandatory Enforcement Gates Between Untrusted Callers and Tenant Database Rows</text>
+
+        <rect x="32" y="82" width="174" height="252" rx="12" fill="#1A1816" stroke="#382C2A" stroke-width="1.4"/>
+        <text class="d-r" x="46" y="108" font-size="10" font-weight="700">GATE 01 &middot; EDGE</text>
+        <text class="d-t" x="46" y="132" font-size="14" font-weight="700">nginx Proxy</text>
+        <text class="d-s" x="46" y="156" font-size="11.5">TLS 1.3 + body cap</text>
+        <text class="d-s" x="46" y="174" font-size="11.5">(2 MB max upload).</text>
+        <text class="d-s" x="46" y="200" font-size="11.5">Auth: 3 req/min</text>
+        <text class="d-s" x="46" y="218" font-size="11.5">API: 20 req/sec</text>
+        <rect x="46" y="276" width="146" height="42" rx="7" fill="rgba(232,25,31,0.12)" stroke="rgba(232,25,31,0.38)"/>
+        <text class="d-r" x="56" y="295" font-size="9.5" font-weight="700">DROPS FLOODS</text>
+        <text class="d-m" x="56" y="310" font-size="9.5">HTTP 429 + Retry-After</text>
+
+        <path d="M206 208 L226 208" stroke="#EE6E1E" stroke-width="1.8"/>
+        <polygon points="226,208 219,204 219,212" fill="#EE6E1E"/>
+
+        <rect x="226" y="82" width="174" height="252" rx="12" fill="#1A1816" stroke="#382C2A" stroke-width="1.4"/>
+        <text class="d-r" x="240" y="108" font-size="10" font-weight="700">GATE 02 &middot; SCHEMA</text>
+        <text class="d-t" x="240" y="132" font-size="14" font-weight="700">Strict Parser</text>
+        <text class="d-s" x="240" y="156" font-size="11.5">Allowlist fields via</text>
+        <text class="d-s" x="240" y="174" font-size="11.5">Zod / Pydantic.</text>
+        <text class="d-s" x="240" y="200" font-size="11.5">Raw-byte HMAC</text>
+        <text class="d-s" x="240" y="218" font-size="11.5">webhook check.</text>
+        <rect x="240" y="276" width="146" height="42" rx="7" fill="rgba(232,25,31,0.12)" stroke="rgba(232,25,31,0.38)"/>
+        <text class="d-r" x="250" y="295" font-size="9.5" font-weight="700">STOPS API3</text>
+        <text class="d-m" x="250" y="310" font-size="9.5">No mass assignment</text>
+
+        <path d="M400 208 L420 208" stroke="#EE6E1E" stroke-width="1.8"/>
+        <polygon points="420,208 413,204 413,212" fill="#EE6E1E"/>
+
+        <rect x="420" y="82" width="174" height="252" rx="12" fill="#1A1816" stroke="#382C2A" stroke-width="1.4"/>
+        <text class="d-r" x="434" y="108" font-size="10" font-weight="700">GATE 03 &middot; AUTH</text>
+        <text class="d-t" x="434" y="132" font-size="14" font-weight="700">Token Verifier</text>
+        <text class="d-s" x="434" y="156" font-size="11.5">Pin EdDSA / HS256;</text>
+        <text class="d-s" x="434" y="174" font-size="11.5">reject alg:none.</text>
+        <text class="d-s" x="434" y="200" font-size="11.5">Enforce iss, aud,</text>
+        <text class="d-s" x="434" y="218" font-size="11.5">exp &amp; revocation.</text>
+        <rect x="434" y="276" width="146" height="42" rx="7" fill="rgba(232,25,31,0.12)" stroke="rgba(232,25,31,0.38)"/>
+        <text class="d-r" x="444" y="295" font-size="9.5" font-weight="700">STOPS API2</text>
+        <text class="d-m" x="444" y="310" font-size="9.5">Verified org_id claim</text>
+
+        <path d="M594 208 L614 208" stroke="#9fd39f" stroke-width="1.8"/>
+        <polygon points="614,208 607,204 607,212" fill="#9fd39f"/>
+
+        <rect x="614" y="82" width="174" height="252" rx="12" fill="#1E221E" stroke="rgba(159,211,159,0.45)" stroke-width="1.4"/>
+        <text class="d-g" x="628" y="108" font-size="10" font-weight="700">GATE 04 &middot; DATA</text>
+        <text class="d-t" x="628" y="132" font-size="14" font-weight="700">Scoped SQL</text>
+        <text class="d-s" x="628" y="156" font-size="11.5">Every query binds</text>
+        <text class="d-s" x="628" y="174" font-size="11.5">session tenant ID:</text>
+        <text class="d-m" x="628" y="200" font-size="10">WHERE id = $1 AND</text>
+        <text class="d-m" x="628" y="216" font-size="10">organization_id = $2</text>
+        <rect x="628" y="276" width="146" height="42" rx="7" fill="rgba(159,211,159,0.14)" stroke="rgba(159,211,159,0.42)"/>
+        <text class="d-g" x="638" y="295" font-size="9.5" font-weight="700">STOPS BOLA / API1</text>
+        <text class="d-m" x="638" y="310" font-size="9.5">Zero cross-tenant leak</text>
+
+        <rect x="32" y="352" width="756" height="40" rx="8" fill="#1A1816" stroke="#2D2926"/>
+        <text class="d-s" x="410" y="377" text-anchor="middle" font-size="12">Outbound Hygiene: Generic error codes (request_id only), strict origin CORS allowlist, Server version stripped</text>
+      </svg>
+      <figcaption>Defense-in-depth API security pipeline: Volumetric shedding at nginx, strict schema allowlisting, pinned token claims, and tenant-scoped SQL predicates.</figcaption>
+    </figure>
+
+    <h2 id="s2">2. Deploy Two-Tier Rate Limiting at the Edge &amp; Reverse Proxy</h2>
     <p>Authentication routes (<code>/login</code>, <code>/password-reset</code>, <code>/otp-verify</code>), search endpoints, and export webhooks attract automated credential stuffing and scraping. Stopping volumetric abuse before requests reach your Node, Python, or Go worker pool keeps CPU predictable even during active probing.</p>
     <p>With nginx in front of your upstream API, separate strict zones for sensitive auth paths from general API endpoints:</p>
     <pre><code># /etc/nginx/conf.d/rate_limits.conf
@@ -45,7 +119,7 @@ server {
 }</code></pre>
     <p>Remember to pair proxy rate limits with HTTP <code>429 Too Many Requests</code> and clear <code>Retry-After</code> headers so well-behaved client integrations back off gracefully rather than retrying in tight loops.</p>
 
-    <h2>3. Reject Unknown Properties with Strict Schema Validation</h2>
+    <h2 id="s3">3. Reject Unknown Properties with Strict Schema Validation</h2>
     <p>Mass assignment (OWASP API3) occurs when an endpoint passes raw parsed JSON straight into an ORM model update. If a user updates their profile with <code>{"name": "Ada", "role": "admin", "plan_tier": "enterprise"}</code> and your handler forwards the entire object, an attacker silently escalates privileges.</p>
     <div class="table-wrap">
       <table class="article-table">
@@ -82,7 +156,7 @@ server {
       </table>
     </div>
 
-    <h2>4. Verify Outbound &amp; Inbound Webhooks Cryptographically</h2>
+    <h2 id="s4">4. Verify Outbound &amp; Inbound Webhooks Cryptographically</h2>
     <p>Payment processors, authentication providers, and CRM integrations rely on incoming HTTP webhooks to trigger order fulfillment or account provisioning. Never trust an inbound webhook simply because it hits an obscure URL or carries an expected JSON payload.</p>
     <p>Enforce three mandatory checks on every webhook receiver:</p>
     <ol>
@@ -91,10 +165,13 @@ server {
       <li>Track processed webhook <code>event_id</code> keys inside an idempotent table so duplicate retries never double-credit balances or trigger duplicate dispatches.</li>
     </ol>
 
-    <h2>5. Lock Down Error Payloads and CORS Policies</h2>
+    <h2 id="s5">5. Lock Down Error Payloads and CORS Policies</h2>
     <p>Verbose stack traces, raw SQL constraint errors, and permissive CORS headers (<code>Access-Control-Allow-Origin: *</code> combined with credentials) expose internal database table names, dependency versions, and session cookies to automated scanners. Return stable, generic JSON error codes (such as <code>{"error": "forbidden", "request_id": "req_91a8"}</code>) to callers while logging rich diagnostic context exclusively inside your protected server logs.</p>
     <p>Explicitly enumerate trusted frontend origins in CORS middleware, restrict allowed methods to the exact HTTP verbs implemented by the route, and strip <code>X-Powered-By</code> and verbose <code>Server</code> version banners cleanly across your reverse proxy layer.</p>
-  </div>
+  
+
+    <aside class="ref-box" aria-label="Primary standards and technical references"><div class="ref-label">Primary Standards &amp; Technical References</div><ul><li><span class="ref-org">OWASP API TOP 10</span><a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10 (2023): API1 Broken Object Level Authorization & API3 Broken Object Property Level Authorization</a></li><li><span class="ref-org">IETF RFC 8725</span><a href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener">JSON Web Token Best Current Practices (algorithm pinning and claim validation)</a></li><li><span class="ref-org">NGINX DOCS</span><a href="https://nginx.org/en/docs/http/ngx_http_limit_req_module.html" target="_blank" rel="noopener">Module ngx_http_limit_req_module: Leaky-Bucket Request Rate Limiting Reference</a></li><li><span class="ref-org">IETF RFC 9110</span><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">HTTP Semantics: Status 429 Too Many Requests and Retry-After Header Fields</a></li></ul></aside>
+</div>
 
   <div class="related"><div class="r-label">Keep reading</div><div class="rcards">
     <a class="glass rcard" href="../static-first-architecture/index.html"><span class="rc-cat">Web Architecture</span><h4>Static-First Web Architecture: Ship Fast Sites That Survive Traffic Spikes</h4></a>
@@ -102,10 +179,9 @@ server {
   </div></div>
 </article></div></main>
 
-<footer><div class="foot-top"><img src="../../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a></div></div><div class="foot-nav"><a href="../../index.html">Home</a><a href="../../about.html">About</a><a href="../../services.html">Services</a><a href="../../articles/index.html">Articles</a><a href="../../contact.html">Contact</a><a href="../../privacy/index.html">Privacy</a><a href="../../terms/index.html">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; CAC 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer><div class="modal" id="ctaModal"><div class="glass modal-card"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3>Let's begin</h3><p>How would you like to reach us?</p><a class="btn btn-primary" href="../../contact.html">Send a message</a><a class="btn btn-wa" href="https://wa.me/2348090259050?text=Hello%20HOUSE603%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div><div class="consent" id="consent" role="dialog" aria-label="Cookie consent"><div class="glass consent-card"><p>We use cookies to run Google AdSense advertising, which keeps our articles free. With your consent, ads may be personalised. You can withdraw consent anytime via the <a href="../../privacy/index.html" style="color:var(--cream)">Privacy page</a>.</p><div class="consent-row"><button class="btn btn-primary" id="c-accept">Accept all</button><button class="btn" id="c-ess">Non-personalised only</button><button class="btn" id="c-rej">Reject</button></div></div></div>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation", "description": "Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls.", "image": "https://house603.com/og-image.png", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://house603.com/technuggets/api-security-hardening-guide/"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".quick-answer p"]}, "about": [{"@type": "Thing", "name": "API security"}, {"@type": "Thing", "name": "Web application security"}], "author": {"@type": "Person", "@id": "https://house603.com/#omobolade", "name": "Omobolade Odeniyi", "alternateName": "Bolade Odeniyi", "url": "https://house603.com/about.html#leadership"}, "publisher": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures", "logo": {"@type": "ImageObject", "url": "https://house603.com/apple-touch-icon.png"}}}</script>
+<footer><div class="foot-top"><img src="../../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a><a href="https://www.linkedin.com/company/house603/" target="_blank" rel="noopener" aria-label="HOUSE603 on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.02a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.4c0-3.24-1.73-4.75-4.04-4.75-1.86 0-2.7 1.02-3.17 1.74V8.5H9.86c.04.96 0 11.5 0 11.5h3.37v-6.42c0-.34.03-.69.13-.93.27-.69.89-1.4 1.93-1.4 1.37 0 1.91 1.04 1.91 2.57V20h3.38v-6.6h-.14z"/></svg></a></div></div><div class="foot-nav"><a href="../../index.html">Home</a><a href="../../about.html">About</a><a href="../../services.html">Services</a><a href="https://projects.house603.com/" target="_blank" rel="noopener">Selected Works &#8599;</a><a href="../../articles/index.html">Articles</a><a href="../../contact.html">Contact</a><a href="../../privacy/index.html">Privacy</a><a href="../../terms/index.html">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; BN: 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer><div class="modal" id="ctaModal"><div class="glass modal-card"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3>Let's begin</h3><p>How would you like to reach us?</p><a class="btn btn-primary" href="../../contact.html">Send a message</a><a class="btn btn-wa" href="https://wa.me/2348090259050?text=Hello%20HOUSE603%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation", "description": "Practical defensive engineering for production HTTP APIs: closing BOLA/IDOR authorization gaps, configuring tiered nginx rate limiting, enforcing strict JSON schema boundaries, and eliminating JWT verification pitfalls.", "image": "https://house603.com/og-image.png", "datePublished": "2026-11-14", "dateModified": "2026-11-30", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://house603.com/technuggets/api-security-hardening-guide/"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".quick-answer p"]}, "about": [{"@type": "Thing", "name": "API security"}, {"@type": "Thing", "name": "Web application security"}], "author": {"@type": "Person", "@id": "https://house603.com/#omobolade", "name": "Omobolade Odeniyi", "alternateName": "Bolade Odeniyi", "url": "https://house603.com/about.html#leadership"}, "publisher": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures", "logo": {"@type": "ImageObject", "url": "https://house603.com/apple-touch-icon.png"}, "url": "https://house603.com/", "sameAs": ["https://www.facebook.com/house603", "https://www.linkedin.com/company/house603/"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the single highest-impact API vulnerability in SaaS backends?", "acceptedAnswer": {"@type": "Answer", "text": "Broken Object Level Authorization (BOLA, formerly called IDOR) consistently tops OWASP API Security risks. It occurs when an authenticated user passes another tenant's numeric ID or UUID into a request (such as GET /api/invoices/4092) and the backend queries the database by ID alone without verifying tenant ownership."}}, {"@type": "Question", "name": "Should rate limiting live at the reverse proxy or inside application code?", "acceptedAnswer": {"@type": "Answer", "text": "Both layers serve distinct roles. Edge and reverse-proxy rate limiting (Cloudflare WAF or nginx limit_req) sheds unauthenticated floods and brute-force traffic before touching application memory, while application-level limits enforce per-tenant quotas based on verified user identity or API key tiers."}}, {"@type": "Question", "name": "Why do engineering teams still get tripped up by JWT authentication?", "acceptedAnswer": {"@type": "Answer", "text": "Common JWT bugs include trusting the unverified alg header (or allowing none), forgetting to check exp and iss claims strictly, storing sensitive internal flags inside unsigned payloads, and failing to provide an immediate session revocation list when accounts are suspended."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://house603.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://house603.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "API Security Hardening in Production", "item": "https://house603.com/technuggets/api-security-hardening-guide/"}]}</script>
-<script src="../../article-page.js?v=1"></script>
+<script src="../../article-page.js?v=qa603"></script>
 </body></html>

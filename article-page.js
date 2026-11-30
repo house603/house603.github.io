@@ -1,6 +1,5 @@
-/* article-page.js: shared behaviour for HOUSE603 article pages.
-   Nav, reveal-on-scroll, reading progress, glass tilt, CTA modal,
-   cookie consent, and config-gated Google AdSense loading. */
+/* article-page.js: shared behaviour for HOUSE603 editorial pages.
+   Nav, reading progress, glass sheen, CTA modal, and certified Google CMP hook. */
 (function () {
   "use strict";
 
@@ -19,10 +18,12 @@
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
   }
 
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
 
   var prog = document.getElementById('prog');
   if (prog) {
@@ -54,62 +55,7 @@
     modal.addEventListener('click', function (e) { if (e.target === modal) closeM(); });
   }
 
-  /* ---- Consent + AdSense (Consent Mode v2 + head verification) ---- */
-  var CONFIG = { adsenseClient: 'ca-pub-9118555801196013' };
-  var Store = {
-    get: function (k, d) { try { var v = localStorage.getItem('h6_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem('h6_' + k, JSON.stringify(v)); } catch (e) { } }
-  };
-  var consent = document.getElementById('consent'), adsLoaded = !!document.querySelector('script[src*="adsbygoogle.js"]');
-
-  function updateConsentSignal(mode) {
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    if (mode === 'all') {
-      gtag('consent', 'update', {
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-        analytics_storage: 'granted'
-      });
-    } else {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.requestNonPersonalizedAds = 1;
-      gtag('consent', 'update', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied'
-      });
-    }
-  }
-
-  function loadAds(mode) {
-    updateConsentSignal(mode);
-    if (adsLoaded || !CONFIG.adsenseClient) return;
-    adsLoaded = true;
-    var s = document.createElement('script');
-    s.async = true; s.crossOrigin = 'anonymous';
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CONFIG.adsenseClient);
-    document.head.appendChild(s);
-  }
-
-  function setConsent(v) {
-    Store.set('consent', v);
-    if (consent) consent.classList.remove('show');
-    if (v === 'all') loadAds('all');
-    else if (v === 'essential') loadAds('essential');
-    else updateConsentSignal('reject');
-  }
-
-  var c = Store.get('consent', null);
-  if (c === 'all') loadAds('all');
-  else if (c === 'essential') loadAds('essential');
-  else if (c === 'reject') updateConsentSignal('reject');
-  else if (consent) consent.classList.add('show');
-
-  var ca = document.getElementById('c-accept'), ce = document.getElementById('c-ess'), cr = document.getElementById('c-rej');
-  if (ca) ca.addEventListener('click', function () { setConsent('all'); });
-  if (ce) ce.addEventListener('click', function () { setConsent('essential'); });
-  if (cr) cr.addEventListener('click', function () { setConsent('reject'); });
+  /* Google certified Privacy & Messaging (IAB TCF v2.2 / US States) queue ready */
+  window.googlefc = window.googlefc || {};
+  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
 })();

@@ -1,6 +1,13 @@
 User-agent: *
 Allow: /
 
+# Google AdSense & Search crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 # Generative and answer-engine crawlers are welcome
 User-agent: GPTBot
 Allow: /

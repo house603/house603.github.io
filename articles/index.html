@@ -1,17 +1,17 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name='impact-site-verification' value='8242b3ae-ab4d-4e01-a526-cc39264f54f6'><meta name="description" content="HOUSE603 Articles: practical, senior-level engineering field notes on cloud infrastructure, web architecture, and systems management, plus a free infrastructure cost estimator."><title>Articles | HOUSE603</title><link rel="canonical" href="https://house603.com/articles/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="HOUSE603 Ventures"><meta name="keywords" content="cloud cost optimization, right-sizing, static-first architecture, edge caching, zero downtime deployment, infrastructure cost estimator, DevOps, systems management, HOUSE603 articles"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:url" content="https://house603.com/articles/"><meta property="og:title" content="Articles | HOUSE603"><meta property="og:description" content="Practical, senior-level engineering field notes on cloud, web architecture, and systems management, plus a free infrastructure cost estimator."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Articles | HOUSE603"><meta name="twitter:description" content="Practical engineering field notes and a free cost estimator from HOUSE603."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../styles.css?v=marq603"><link rel="stylesheet" href="../article.css?v=sand603"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});try{if(JSON.parse(localStorage.getItem('h6_consent'))==='all')gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});}catch(e){}</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name='impact-site-verification' value='8242b3ae-ab4d-4e01-a526-cc39264f54f6'><meta name="description" content="HOUSE603 Articles: senior-level engineering field notes on cloud infrastructure, API security, and governance, plus free zero-backend tools for Cloud Cost Estimation and ISO/IEC 42001 &amp; SOC 2 Readiness Scoring."><title>Articles &amp; Engineering Tools | HOUSE603</title><link rel="canonical" href="https://house603.com/articles/"><link rel="alternate" type="application/atom+xml" title="HOUSE603 Engineering Field Notes" href="https://house603.com/feed.xml"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="HOUSE603 Ventures"><meta name="keywords" content="cloud cost optimization, right-sizing, static-first architecture, zero downtime deployment, infrastructure cost estimator, ISO 42001 readiness scorer, SOC 2 self-check tool, HOUSE603 articles"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:url" content="https://house603.com/articles/"><meta property="og:title" content="Articles &amp; Engineering Tools | HOUSE603"><meta property="og:description" content="Senior engineering field notes on cloud, web architecture, and security governance, plus free browser tools for Cloud Cost Estimation and ISO 42001 / SOC 2 Readiness."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Articles &amp; Engineering Tools | HOUSE603"><meta name="twitter:description" content="Senior engineering field notes plus zero-backend Cloud Cost and ISO 42001 / SOC 2 Readiness calculators from HOUSE603."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../styles.css?v=qa603"><link rel="stylesheet" href="../article.css?v=qa603"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','ads_data_redaction',true);window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
 <div id="prog" class="prog"></div><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
 <nav class="bar" id="nav"><a href="../index.html" aria-label="HOUSE603 home"><img class="logo" src="../logo.png" alt="HOUSE603"></a><ul id="menu"><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../services.html">Services</a></li><li><a href="index.html" class="active">Articles</a></li><li><a href="../contact.html">Contact</a></li><li><a href="#" class="navcta" data-cta>Work with us</a></li></ul><button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
 
-<section class="page-hero" id="home"><div class="eyebrow reveal">Articles</div><h1 class="reveal d1">Field notes from the <em>studio.</em></h1><p class="sub reveal d2">Practical, senior-level engineering on cloud infrastructure, web architecture, and systems management, written by the people who build and secure production systems at HOUSE603.</p></section>
+<section class="page-hero" id="home"><div class="eyebrow reveal">Articles &amp; Interactive Tools</div><h1 class="reveal d1">Field notes from the <em>studio.</em></h1><p class="sub reveal d2">Practical, senior-level engineering on cloud infrastructure, web architecture, and security governance, paired with zero-backend browser calculators built by the team at HOUSE603.</p><div class="cta-row reveal d3" style="margin-top:20px"><a class="btn btn-primary" href="#tools">Cloud Cost Estimator</a><a class="btn" href="#readiness-scorer">ISO 42001 &amp; SOC 2 Scorer</a></div></section>
 
 <section class="article-main" style="padding-top:clamp(36px,5vw,60px)">
   <div class="wrap">
     <div class="sec-head reveal" style="margin-bottom:24px">
       <h2 class="sec-title">Engineering Briefings &amp; <em>Guides.</em></h2>
-      <p class="sec-sub">Peer-reviewed architectural patterns, cloud cost optimizations, and information security briefings.</p>
+      <p class="sec-sub">Peer-reviewed architectural patterns, cloud cost optimisations, and information security briefings with primary statutory and standards citations.</p>
     </div>
     <div class="filterow reveal" role="tablist" aria-label="Filter articles">
-      <button class="filt on" data-filter="all">All</button>
+      <button class="filt on" data-filter="all">All (13)</button>
       <button class="filt" data-filter="cloud">Cloud</button>
       <button class="filt" data-filter="web">Web</button>
       <button class="filt" data-filter="systems">Systems</button>
@@ -21,7 +21,7 @@
       <a class="glass pcard-link reveal d1" data-cat="privacy" href="../technuggets/piracy-or-protest/index.html">
         <span class="pc-cat">Data Protection</span>
         <h3>Piracy or Protest?</h3>
-        <p>What are the tradeoffs of the mantra "if payment is not ownership, piracy is not theft"? Legal boundaries, California AB 2426, and the GTA 6 fake-crack malware wave.</p>
+        <p>What are the tradeoffs of the mantra "if payment is not ownership, piracy is not theft"? Legal boundaries under Dowling v. United States, California AB 2426, and trojanised installer malware.</p>
         <span class="pc-meta">20 Nov 2026 &middot; 10 min read</span>
         <span class="pc-more">Read <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
@@ -113,11 +113,11 @@
   </div>
 </section>
 
-<!-- Free tool: Infrastructure Cost Estimator -->
+<!-- Free Interactive Browser Tools: Cost Estimator + ISO 42001 / SOC 2 Readiness Scorer -->
 <section id="tools" class="band-sand"><div class="band-in"><div class="wrap">
-  <div class="eyebrow reveal">Free tool</div>
+  <div class="eyebrow reveal">Free Tool 01 &middot; Cloud FinOps</div>
   <h2 class="sec-title reveal d1">Infrastructure Cost <em>Estimator.</em></h2>
-  <p class="sec-sub reveal d1">Model a monthly cloud footprint and see the right-sizing headroom from our cloud article. It runs entirely in your browser and remembers your inputs on this device. Figures are indicative on-demand estimates for planning; confirm exact pricing with your provider.</p>
+  <p class="sec-sub reveal d1">Model a monthly cloud footprint and see the right-sizing headroom from our cloud compute briefing. It runs entirely in your browser and remembers your inputs on this device. Figures are indicative on-demand estimates for planning; confirm exact pricing with your provider.</p>
   <div class="glass reveal d2" style="padding:clamp(22px,3vw,34px);margin-top:24px">
     <div class="est-grid">
       <div>
@@ -168,52 +168,129 @@
       </div>
     </div>
   </div>
-</div></div></section>
 
-<!-- Verified Remote Tooling / Partner section -->
-<section id="tooling"><div class="wrap">
-  <div class="eyebrow reveal">Verified tooling</div>
-  <h2 class="sec-title reveal d1">Recommended Remote <em>Security Stack.</em></h2>
-  <p class="sec-sub reveal d1">The tools we rely on and recommend for distributed engineering teams, remote retooling, and baseline privacy.</p>
-  <div class="aff-disclosure reveal" role="note" aria-label="Affiliate disclosure" style="margin-top:16px"><strong>Disclosure</strong> HOUSE603 participates in the Nord Security affiliate programme. When you purchase through our links, we may earn an affiliate commission at no extra cost to you.</div>
-  <div class="partner-grid reveal d2" style="margin-top:20px">
-    <div class="glass partner-card">
-      <div>
-        <div class="partner-top">
-          <span class="partner-logo-box"><img class="nv-logo" src="../brand-logos/NordVPN_Logo_RGB_Primary_Blue_White.svg" alt="NordVPN official logo" width="140" height="42" loading="lazy"></span>
-          <span class="partner-layer">Transport &middot; WireGuard</span>
+  <!-- Tool 02: ISO/IEC 42001 & SOC 2 Readiness Self-Check Scorer -->
+  <div id="readiness-scorer" style="margin-top:clamp(46px,6vw,72px);padding-top:clamp(36px,5vw,56px);border-top:1px solid #D5C8B4">
+    <div class="eyebrow reveal">Free Tool 02 &middot; Zero-Backend Governance Audit</div>
+    <h2 class="sec-title reveal d1">ISO/IEC 42001 &amp; SOC 2 Readiness <em>Scorer.</em></h2>
+    <p class="sec-sub reveal d1">Benchmark your engineering controls against the ten highest-scrutiny requirements across <strong>ISO/IEC 42001:2023 (AI Management Systems)</strong> and <strong>AICPA SOC 2 Type II</strong>. Every calculation runs 100% locally in your browser using <code>localStorage</code>; zero responses leave your device.</p>
+
+    <div class="glass reveal d2" style="padding:clamp(22px,3vw,34px);margin-top:24px">
+      <div class="scorer-presets" role="group" aria-label="Readiness presets">
+        <button type="button" class="sp-btn" data-rpreset="seed">Seed Stage Baseline (3/10)</button>
+        <button type="button" class="sp-btn" data-rpreset="soc2">SOC 2 Core Only (5/10)</button>
+        <button type="button" class="sp-btn" data-rpreset="full">Audit-Ready Target (10/10)</button>
+        <button type="button" class="sp-btn" data-rpreset="clear">Reset All</button>
+      </div>
+
+      <div class="scorer-grid">
+        <div>
+          <div class="scorer-domain">
+            <div class="sd-head">
+              <span class="sd-title">Domain A &middot; ISO/IEC 42001 AI Governance</span>
+              <span class="sd-count" id="r-iso-count">0 / 5 active</span>
+            </div>
+            <label class="sc-item"><input type="checkbox" data-rc="ai_reg" data-domain="iso"><span class="sc-txt"><b>Live AI System &amp; Model Registry (Clauses 4.2 &amp; A.6)</b><span>Version-controlled inventory (<code>ai-registry.yaml</code>) tracking every LLM endpoint, prompt pipeline, and owner.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="ai_imp" data-domain="iso"><span class="sc-txt"><b>Weighted AI Impact Assessments (Clause 6.1.4)</b><span>Documented risk tiering completed before launching customer-facing or consequential AI features.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="ai_pii" data-domain="iso"><span class="sc-txt"><b>Pre-Inference PII Redaction Boundary (Annex A.7)</b><span>Automated middleware strips or tokenises personal identifiers and secrets prior to external API calls.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="ai_ret" data-domain="iso"><span class="sc-txt"><b>Zero-Retention Enterprise API Contracts (Clause 7 &amp; A.10)</b><span>Production inference runs exclusively on paid DPAs excluding model training on customer inputs.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="ai_hum" data-domain="iso"><span class="sc-txt"><b>Confidence Gates &amp; Deterministic Fallback (Annex A.9)</b><span>Read/write privilege caps, human review below precision thresholds, and one-flag kill switch.</span></span></label>
+          </div>
+
+          <div class="scorer-domain">
+            <div class="sd-head">
+              <span class="sd-title">Domain B &middot; SOC 2 Type II &amp; ISO 27001 Controls</span>
+              <span class="sd-count" id="r-soc-count">0 / 5 active</span>
+            </div>
+            <label class="sc-item"><input type="checkbox" data-rc="s2_pr" data-domain="soc"><span class="sc-txt"><b>Enforced Branch Protection With Admin Inclusion (CC8.1)</b><span>Peer PR approval and passing CI required on <code>main</code>; direct founder/admin pushes blocked.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="s2_oidc" data-domain="soc"><span class="sc-txt"><b>Short-Lived OIDC CI/CD Federation (CC6.1)</b><span>Ephemeral cloud workload tokens replace static long-lived AWS/GCP IAM secret keys in CI.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="s2_log" data-domain="soc"><span class="sc-txt"><b>Centralised Append-Only Audit Telemetry (CC7.2)</b><span>CloudTrail, auth events, and reverse-proxy logs stream to tamper-evident storage with alerting.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="s2_bak" data-domain="soc"><span class="sc-txt"><b>Isolated WORM Backups &amp; Quarterly Restore Drills (A1.2)</b><span>Cross-account Object Lock Compliance Mode snapshots verified via timed staging restores.</span></span></label>
+            <label class="sc-item"><input type="checkbox" data-rc="s2_iam" data-domain="soc"><span class="sc-txt"><b>Phishing-Resistant MFA &amp; Quarterly Access Reviews (CC6.2)</b><span>Enforced SSO/MFA across production consoles plus logged quarterly user entitlement audits.</span></span></label>
+          </div>
         </div>
-        <h3 style="font-family:var(--serif);font-size:19px;font-weight:600;color:var(--cream);margin:16px 0 6px;line-height:1.25">NordVPN for distributed teams</h3>
-        <p>Secures remote developer workstations with WireGuard-based NordLynx on hotel, airport, and shared Wi-Fi. Features Threat Protection Pro to block malicious scripts and phishing endpoints before they reach the browser.</p>
-      </div>
-      <div class="partner-cta">
-        <span class="p-tag">Network encryption</span>
-        <a class="btn btn-primary" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=159119&amp;url_id=902" target="_blank" rel="sponsored noopener">Get NordVPN &rarr;</a>
-      </div>
-    </div>
-    <div class="glass partner-card">
-      <div>
-        <div class="partner-top">
-          <span class="partner-logo-box"><img class="np-logo" src="../brand-logos/nordpass-logo-horizontal.svg" alt="NordPass official logo" width="132" height="21" loading="lazy"></span>
-          <span class="partner-layer">Identity &middot; Passkeys</span>
+
+        <div class="glass est-out scorer-out">
+          <div class="eo-lab">Overall Technical Readiness</div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="eo-big" id="r-total">0%</div>
+            <span class="tier-pill t-dev" id="r-tier">Foundational Gap</span>
+          </div>
+
+          <div class="sbar-wrap">
+            <div class="sbar-top"><span>ISO/IEC 42001 (AIMS)</span><b id="r-iso-pct">0%</b></div>
+            <div class="sbar-track"><div class="sbar-fill" id="r-iso-bar" style="width:0%"></div></div>
+          </div>
+
+          <div class="sbar-wrap">
+            <div class="sbar-top"><span>SOC 2 Type II Controls</span><b id="r-soc-pct">0%</b></div>
+            <div class="sbar-track"><div class="sbar-fill" id="r-soc-bar" style="width:0%"></div></div>
+          </div>
+
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--stroke)">
+            <div class="eo-lab">Priority Remediation Next Steps</div>
+            <ul class="gap-list" id="r-gaps"></ul>
+          </div>
+
+          <div class="scorer-actions">
+            <button type="button" class="btn" id="r-copy">Copy Markdown Report</button>
+            <a class="btn btn-primary" href="../contact.html?topic=security">Book Gap Review &rarr;</a>
+          </div>
+          <p class="est-note" style="margin-top:12px">Indicative engineering self-check stored in browser <code>localStorage</code> only; not a formal CPA or accredited certification opinion.</p>
         </div>
-        <h3 style="font-family:var(--serif);font-size:19px;font-weight:600;color:var(--cream);margin:16px 0 6px;line-height:1.25">NordPass for credential isolation</h3>
-        <p>Stores passkeys and credentials inside an audited XChaCha20-encrypted vault. Generates masked email aliases and unique passwords for testing new AI tools and SaaS services without risking primary company logins.</p>
-      </div>
-      <div class="partner-cta">
-        <span class="p-tag">Account isolation</span>
-        <a class="btn btn-primary" href="https://go.nordpass.io/aff_c?offer_id=488&amp;aff_id=159119&amp;url_id=9356" target="_blank" rel="sponsored noopener">Get NordPass &rarr;</a>
       </div>
     </div>
   </div>
-  <div class="partner-banner-wrap reveal d3" role="region" aria-label="NordVPN partner offer" style="margin-top:24px">
-    <span class="ad-label" style="font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)">Partner recommendation</span>
-    <a class="partner-banner" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=159119&amp;url_id=902" target="_blank" rel="sponsored noopener">
-      <picture>
-        <source media="(max-width: 520px)" srcset="../brand-logos/generic-affiliate-banners-v1-300x250.jpg">
-        <img src="../brand-logos/generic-affiliate-banners-v1-728x90.jpg" alt="Get NordVPN for secure distributed teams and network encryption" width="728" height="90" loading="lazy">
-      </picture>
-    </a>
+</div></div></section>
+
+<!-- Open Standards & Reference Frameworks Index -->
+<section id="standards-index"><div class="wrap">
+  <div class="eyebrow reveal">Primary Specifications</div>
+  <h2 class="sec-title reveal d1">Open Standards &amp; Reference <em>Frameworks.</em></h2>
+  <p class="sec-sub reveal d1">Every architecture guide and interactive assessment on HOUSE603 maps directly to published international standards, statutory texts, and vendor-neutral engineering specifications.</p>
+  <div class="post-grid" style="margin-top:24px">
+    <div class="glass pcard-link reveal d1">
+      <span class="pc-cat">ISO/IEC 42001:2023</span>
+      <h3>AI Management Systems (AIMS)</h3>
+      <p>International management-system standard specifying lifecycle governance, algorithmic impact assessments, data lineage controls, and human oversight for AI producers and integrators.</p>
+      <span class="pc-meta"><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">ISO Official Specification ↗</a></span>
+      <a class="pc-more" href="../technuggets/iso-42001-ai-governance-checklist/index.html">Read HOUSE603 Implementation Guide &rarr;</a>
+    </div>
+    <div class="glass pcard-link reveal d2">
+      <span class="pc-cat">ISO/IEC 27701 &amp; GDPR</span>
+      <h3>Privacy Information Management</h3>
+      <p>Extends ISO/IEC 27001 with verifiable PIMS controls for PII controllers and processors, aligning schema-level data mapping, retention TTLs, and Article 30 RoPA evidence.</p>
+      <span class="pc-meta"><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">ISO/IEC 27701 Catalog ↗</a></span>
+      <a class="pc-more" href="../technuggets/gdpr-iso-27701-pims-data-mapping/index.html">Read RoPA Automation Guide &rarr;</a>
+    </div>
+    <div class="glass pcard-link reveal d3">
+      <span class="pc-cat">AICPA TSC &middot; SOC 2</span>
+      <h3>Trust Services Criteria</h3>
+      <p>Operational audit framework evaluating Security (CC6 to CC8), Availability (A1), Processing Integrity, and Confidentiality across three-to-twelve-month Type II observation windows.</p>
+      <span class="pc-meta"><a href="https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">AICPA Criteria Reference ↗</a></span>
+      <a class="pc-more" href="../technuggets/soc2-type-ii-engineering-controls/index.html">Read SOC 2 Controls Guide &rarr;</a>
+    </div>
+    <div class="glass pcard-link reveal d1">
+      <span class="pc-cat">OWASP API Security</span>
+      <h3>API Security Top 10 (2023)</h3>
+      <p>Industry benchmark cataloguing Broken Object Level Authorization (API1), Broken Authentication (API2), Unrestricted Resource Consumption (API4), and mass-assignment risks.</p>
+      <span class="pc-meta"><a href="https://owasp.org/API-Security/" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">OWASP Foundation Project ↗</a></span>
+      <a class="pc-more" href="../technuggets/api-security-hardening-guide/index.html">Read API Hardening Guide &rarr;</a>
+    </div>
+    <div class="glass pcard-link reveal d2">
+      <span class="pc-cat">NIST SP 800-209</span>
+      <h3>Storage &amp; Backup Security</h3>
+      <p>Federal security guidelines for storage infrastructure, WORM immutability, cryptographic separation of duties, and isolated disaster recovery planes.</p>
+      <span class="pc-meta"><a href="https://csrc.nist.gov/pubs/sp/800/209/final" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">NIST CSRC Publication ↗</a></span>
+      <a class="pc-more" href="../technuggets/ransomware-immutable-backup-architecture/index.html">Read Immutable Backup Guide &rarr;</a>
+    </div>
+    <div class="glass pcard-link reveal d3">
+      <span class="pc-cat">IETF RFC 9111 &amp; RFC 5861</span>
+      <h3>HTTP Caching &amp; Edge Delivery</h3>
+      <p>Core internet standards defining HTTP Cache-Control semantics, immutable fingerprinted assets, and asynchronous stale-while-revalidate origin shielding.</p>
+      <span class="pc-meta"><a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">IETF RFC 9111 Standard ↗</a></span>
+      <a class="pc-more" href="../technuggets/static-first-architecture/index.html">Read Static-First Guide &rarr;</a>
+    </div>
   </div>
 </div></section>
 
@@ -223,69 +300,56 @@
   <h2 class="sec-title reveal d1">Written by the people who <em>ship it.</em></h2>
   <div class="about-wrap" style="margin-top:22px">
     <div>
-      <p class="about-body reveal d1" style="font-size:16px">Every article is written by a practising engineer, not a content mill. We publish only techniques we have used on real systems, we show the actual commands and configuration, and we date every piece with a clear last-updated stamp. When something changes in the field, we revise the article rather than leave it stale.</p>
-      <p class="about-body reveal d1">Articles are authored and reviewed by HOUSE603 engineers who hold industry credentials including ISO/IEC 27001 and ISO/IEC 27701. Advertising via Google AdSense keeps these resources free; if you would rather we implement the work, our services are one click away.</p>
-      <a class="btn" href="../about.html" style="margin-top:18px">More about HOUSE603 &rarr;</a>
+      <p class="about-body reveal d1" style="font-size:16px">Every article is written by a practising engineer, not a content mill. We publish only techniques we have used on real systems, we show the actual commands and configuration, cite primary standards and statutory sources, and date every piece with a clear last-updated stamp. When something changes in the field, we revise the article rather than leave it stale.</p>
+      <p class="about-body reveal d1">Articles are authored and reviewed by HOUSE603 practitioners holding industry credentials across ISO/IEC 27001, ISO/IEC 27701, and ISO/IEC 42001. Display advertising via Google AdSense keeps these guides and calculators free without paywalls; if you would rather we implement the work, our services are one click away.</p>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn" href="../about.html">More about HOUSE603 &rarr;</a>
+        <a class="btn" href="../feed.xml">Subscribe via Atom Feed (XML)</a>
+      </div>
     </div>
     <div class="glass stats reveal d2">
       <div class="stat"><b>ISO/IEC 27001</b><span>Information security</span></div>
+      <div class="stat"><b>ISO/IEC 42001</b><span>AI management systems</span></div>
       <div class="stat"><b>ISO/IEC 27701</b><span>Privacy information management</span></div>
     </div>
   </div>
 </div></div></section>
 
 <!-- CTA strip -->
-<section><div class="wrap"><div class="glass strip reveal d2"><div class="st-txt"><b>From reading to shipping</b><p>These articles are the summary. HOUSE603 does the build: digital transformation, project delivery, and information security including vCISO and readiness for SOC 2, ISO 27001, ISO 42001, and ISO/IEC 27701:2025.</p></div><a class="btn btn-primary" href="../services.html">See services</a></div></div></section>
+<section><div class="wrap"><div class="glass strip reveal d2"><div class="st-txt"><b>From reading to shipping</b><p>These articles and calculators are the blueprint. HOUSE603 does the build: digital transformation, project delivery, and information security including fractional vCISO and readiness for SOC 2, ISO 27001, ISO 42001, and ISO/IEC 27701:2025.</p></div><a class="btn btn-primary" href="../services.html">See services</a></div></div></section>
 
-<footer><div class="foot-top"><img src="../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a></div></div><div class="foot-nav"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../services.html">Services</a><a href="https://projects.house603.com/" target="_blank" rel="noopener">Selected Works ↗</a><a href="index.html">Articles</a><a href="../contact.html">Contact</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; CAC 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer>
+<footer><div class="foot-top"><img src="../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a><a href="https://www.linkedin.com/company/house603/" target="_blank" rel="noopener" aria-label="HOUSE603 on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.02a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.4c0-3.24-1.73-4.75-4.04-4.75-1.86 0-2.7 1.02-3.17 1.74V8.5H9.86c.04.96 0 11.5 0 11.5h3.37v-6.42c0-.34.03-.69.13-.93.27-.69.89-1.4 1.93-1.4 1.37 0 1.91 1.04 1.91 2.57V20h3.38v-6.6h-.14z"/></svg></a></div></div><div class="foot-nav"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../services.html">Services</a><a href="https://projects.house603.com/" target="_blank" rel="noopener">Selected Works ↗</a><a href="index.html">Articles</a><a href="../contact.html">Contact</a><a href="../privacy/index.html">Privacy</a><a href="../terms/index.html">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; BN: 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer>
 
 <div class="modal" id="ctaModal"><div class="glass modal-card"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3>Let's begin</h3><p>How would you like to reach us?</p><a class="btn btn-primary" href="../contact.html">Send a message</a><a class="btn btn-wa" href="https://wa.me/2348090259050?text=Hello%20HOUSE603%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
 
-<div class="consent" id="consent" role="dialog" aria-label="Cookie consent"><div class="glass consent-card"><p>We use cookies to run Google AdSense advertising, which keeps our articles free. With your consent, ads may be personalised. You can withdraw consent anytime via the <a href="../privacy/index.html" style="color:var(--cream)">Privacy page</a>.</p><div class="consent-row"><button class="btn btn-primary" id="c-accept">Accept all</button><button class="btn" id="c-ess">Non-personalised only</button><button class="btn" id="c-rej">Reject</button></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://house603.com/#org","name":"HOUSE603 Ventures","alternateName":"HOUSE603","url":"https://house603.com/","logo":"https://house603.com/apple-touch-icon.png","email":"info@house603.com","sameAs":["https://www.facebook.com/house603","https://www.linkedin.com/company/house603/"]},{"@type":"WebSite","@id":"https://house603.com/#website","name":"HOUSE603","url":"https://house603.com/","publisher":{"@id":"https://house603.com/#org"},"inLanguage":"en"},{"@type":"Person","@id":"https://house603.com/#omobolade","name":"Omobolade Odeniyi","jobTitle":"Lead Contributor","worksFor":{"@id":"https://house603.com/#org"},"hasCredential":["ISO/IEC 27001","ISO/IEC 27701","ISO/IEC 42001"],"alternateName":"Bolade Odeniyi","url":"https://house603.com/about.html#leadership"},{"@type":"CollectionPage","@id":"https://house603.com/articles/#collection","name":"HOUSE603 Articles: Engineering Field Notes & Tools","url":"https://house603.com/articles/","dateModified":"2026-11-30","description":"Practical, senior-level engineering field notes on cloud infrastructure, web architecture, and systems management, paired with zero-backend cloud cost and governance readiness tools.","publisher":{"@id":"https://house603.com/#org"},"inLanguage":"en","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Piracy or Protest?","url":"https://house603.com/technuggets/piracy-or-protest/","datePublished":"2026-11-20","description":"Dissecting the legal boundary between copyright infringement and theft under Dowling v. United States, revocable digital licences under California AB 2426, and endpoint infostealer malware risks."},{"@type":"ListItem","position":2,"name":"Implementing ISO/IEC 42001: A Practical AI Governance Checklist for Engineering Teams","url":"https://house603.com/technuggets/iso-42001-ai-governance-checklist/","datePublished":"2026-11-16","description":"A concrete implementation blueprint for ISO/IEC 42001:2023 covering AI system inventories, algorithmic impact assessments, prompt and data lineage logging, and human oversight gates."},{"@type":"ListItem","position":3,"name":"SOC 2 Readiness Without Paperwork Theatre: Technical Controls That Pass Audits","url":"https://house603.com/technuggets/soc2-type-ii-engineering-controls/","datePublished":"2026-11-15","description":"Core Type II technical controls: GitHub branch protection, OIDC short-lived CI credentials, immutable logging, and quarterly access reviews."},{"@type":"ListItem","position":4,"name":"API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation","url":"https://house603.com/technuggets/api-security-hardening-guide/","datePublished":"2026-11-14","description":"Closing BOLA/IDOR authorization gaps, configuring two-tier nginx rate limiting, enforcing strict JSON schema boundaries, and verifying webhooks."},{"@type":"ListItem","position":5,"name":"When the Cloud Goes Dark","url":"https://house603.com/technuggets/when-the-cloud-goes-dark/","datePublished":"2026-11-13","description":"Microsoft's November 2026 global outage, the AWS and Google Cloud precedents, and why hyperscale cloud centralisation leaves modern organisations vulnerable to common failure domains."},{"@type":"ListItem","position":6,"name":"Designing Immutable Backups That Survive Compromised Admin Credentials","url":"https://house603.com/technuggets/ransomware-immutable-backup-architecture/","datePublished":"2026-11-10","description":"Why standard cloud snapshots fail credential theft, and how to deploy AWS S3 Object Lock Compliance Mode, separate vault accounts, and restore drills."},{"@type":"ListItem","position":7,"name":"Practical Data Mapping and RoPA Automation for ISO/IEC 27701 and GDPR","url":"https://house603.com/technuggets/gdpr-iso-27701-pims-data-mapping/","datePublished":"2026-11-06","description":"Annotating PII schemas directly in SQL migrations, automating retention TTL enforcement, and auditing third-party API sub-processors."},{"@type":"ListItem","position":8,"name":"Will AI Take My Job? Why \"Someone Who Uses AI Will\" Is Only Half the Answer","url":"https://house603.com/technuggets/will-ai-take-my-job/","datePublished":"2026-10-22","description":"Why the popular slogan misses the real story of industry retooling, workforce retraining, and the need to learn, unlearn, and relearn in real time."},{"@type":"ListItem","position":9,"name":"A VPN Still Matters: Why It Won't Stop AI From Collecting Your Data","url":"https://house603.com/technuggets/vpn-wont-stop-ai-data-collection/","datePublished":"2026-10-21","description":"A VPN encrypts your network connection and hides your IP, but AI collection happens inside your account and app. Here is how to handle both."},{"@type":"ListItem","position":10,"name":"The Always-Listening Watch: What Apple's Audio Intelligence Means Under GDPR","url":"https://house603.com/technuggets/apple-watch-always-listening-gdpr/","datePublished":"2026-09-21","description":"Apple's newest watches listen all day. Apple says no audio is stored, but under GDPR a transcript of a bystander is still their personal data."},{"@type":"ListItem","position":11,"name":"Right-Sizing Cloud Compute: Cut 30 to 50% Off Your Bill Without Downtime","url":"https://house603.com/technuggets/cloud-right-sizing/","datePublished":"2026-08-12","description":"A metrics-driven method for matching instance type and count to real demand, with AWS CLI, Terraform, and scheduling examples."},{"@type":"ListItem","position":12,"name":"Static-First Web Architecture: Ship Fast Sites That Survive Traffic Spikes","url":"https://house603.com/technuggets/static-first-architecture/","datePublished":"2026-08-26","description":"Pre-render, cache at the edge, and isolate the few endpoints that truly need a server. Cache-control, nginx, and SWR examples."},{"@type":"ListItem","position":13,"name":"The Zero-Downtime Deployment Checklist for Small Teams","url":"https://house603.com/technuggets/zero-downtime-deployment/","datePublished":"2026-09-09","description":"A rehearsable, reversible release process a two-person team can run in daylight. systemd, nginx, and CI examples."}]}},{"@type":"WebApplication","@id":"https://house603.com/articles/#tools","name":"HOUSE603 Infrastructure Cost Estimator","url":"https://house603.com/articles/#tools","description":"Free browser-based cloud footprint modeler and right-sizing headroom calculator for vCPU, RAM, block storage, and network egress.","applicationCategory":"BusinessApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","@id":"https://house603.com/articles/#readiness-scorer","name":"HOUSE603 ISO/IEC 42001 & SOC 2 Readiness Self-Check Scorer","url":"https://house603.com/articles/#readiness-scorer","description":"Zero-backend client-side engineering governance scorer evaluating 10 technical controls across ISO/IEC 42001:2023 (AIMS) and AICPA SOC 2 Type II criteria.","applicationCategory":"BusinessApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://house603.com/articles/#faq","mainEntity":[{"@type":"Question","name":"What topics do HOUSE603 Articles cover?","acceptedAnswer":{"@type":"Answer","text":"HOUSE603 Articles provide senior engineering field notes on cloud infrastructure right-sizing, static-first web architecture, zero-downtime deployment pipelines, API security hardening, and data protection under GDPR, SOC 2, and ISO/IEC 27001, 27701, and 42001."}},{"@type":"Question","name":"Who writes and reviews the technical guides?","acceptedAnswer":{"@type":"Answer","text":"Guides are authored and reviewed by practising software engineers and cybersecurity specialists at HOUSE603 holding credentials across ISO/IEC 27001, ISO/IEC 27701, and ISO/IEC 42001."}},{"@type":"Question","name":"Do the Infrastructure Cost Estimator or ISO 42001 & SOC 2 Readiness Scorer upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Both calculators execute 100 percent locally in your browser and persist state exclusively in localStorage on your device. Zero inputs, costs, or checklist selections are transmitted to HOUSE603 servers or third parties."}},{"@type":"Question","name":"How often are the articles updated?","acceptedAnswer":{"@type":"Answer","text":"Articles are maintained and updated as cloud provider instance pricing, regulatory frameworks, and operational tooling change, with explicit last-modified timestamps and primary standard citations on every guide."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://house603.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://house603.com/articles/"}]}]}</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://house603.com/#org","name":"HOUSE603 Ventures","alternateName":"HOUSE603","url":"https://house603.com/","logo":"https://house603.com/apple-touch-icon.png","email":"info@house603.com","sameAs":["https://www.facebook.com/house603"]},{"@type":"WebSite","@id":"https://house603.com/#website","name":"HOUSE603","url":"https://house603.com/","publisher":{"@id":"https://house603.com/#org"},"inLanguage":"en"},{"@type":"Person","@id":"https://house603.com/#omobolade","name":"Omobolade Odeniyi","jobTitle":"Lead Contributor","worksFor":{"@id":"https://house603.com/#org"},"hasCredential":["ISO/IEC 27001","ISO/IEC 27701"],"alternateName":"Bolade Odeniyi","url":"https://house603.com/about.html#leadership"},{"@type":"CollectionPage","@id":"https://house603.com/articles/#collection","name":"HOUSE603 Articles: Engineering Field Notes","url":"https://house603.com/articles/","description":"Practical, senior-level engineering field notes on cloud infrastructure, web architecture, and systems management, written by HOUSE603 practitioners.","publisher":{"@id":"https://house603.com/#org"},"inLanguage":"en","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Piracy or Protest?","url":"https://house603.com/technuggets/piracy-or-protest/","datePublished":"2026-11-20","description":"Dissecting the legal boundary between copyright infringement and theft, the rise of revocable digital licences under California AB 2426, and the real infostealer and malware risks surrounding fake GTA 6 PC crack campaigns."},{"@type":"ListItem","position":2,"name":"Implementing ISO/IEC 42001: A Practical AI Governance Checklist for Engineering Teams","url":"https://house603.com/technuggets/iso-42001-ai-governance-checklist/","datePublished":"2026-11-16","description":"A concrete implementation blueprint for ISO/IEC 42001:2023 covering AI system inventories, algorithmic impact assessments, prompt and data lineage logging, and human oversight gates."},{"@type":"ListItem","position":3,"name":"SOC 2 Readiness Without Paperwork Theatre: Technical Controls That Pass Audits","url":"https://house603.com/technuggets/soc2-type-ii-engineering-controls/","datePublished":"2026-11-15","description":"Core Type II technical controls: GitHub branch protection, OIDC short-lived CI credentials, immutable logging, and quarterly access reviews."},{"@type":"ListItem","position":4,"name":"API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation","url":"https://house603.com/technuggets/api-security-hardening-guide/","datePublished":"2026-11-14","description":"Closing BOLA/IDOR authorization gaps, configuring two-tier nginx rate limiting, enforcing strict JSON schema boundaries, and verifying webhooks."},{"@type":"ListItem","position":5,"name":"When the Cloud Goes Dark","url":"https://house603.com/technuggets/when-the-cloud-goes-dark/","datePublished":"2026-11-13","description":"Microsoft's November 2026 global outage, the AWS and Google Cloud precedents, and why hyperscale cloud centralisation leaves modern organisations vulnerable to common failure domains."},{"@type":"ListItem","position":6,"name":"Designing Immutable Backups That Survive Compromised Admin Credentials","url":"https://house603.com/technuggets/ransomware-immutable-backup-architecture/","datePublished":"2026-11-10","description":"Why standard cloud snapshots fail credential theft, and how to deploy AWS S3 Object Lock Compliance Mode, separate vault accounts, and restore drills."},{"@type":"ListItem","position":7,"name":"Practical Data Mapping and RoPA Automation for ISO/IEC 27701 and GDPR","url":"https://house603.com/technuggets/gdpr-iso-27701-pims-data-mapping/","datePublished":"2026-11-06","description":"Annotating PII schemas directly in SQL migrations, automating retention TTL enforcement, and auditing third-party API sub-processors."},{"@type":"ListItem","position":8,"name":"Will AI Take My Job? Why \"Someone Who Uses AI Will\" Is Only Half the Answer","url":"https://house603.com/technuggets/will-ai-take-my-job/","datePublished":"2026-10-22","description":"Why the popular slogan misses the real story of industry retooling, workforce retraining, and the need to learn, unlearn, and relearn in real time."},{"@type":"ListItem","position":9,"name":"A VPN Still Matters: Why It Won't Stop AI From Collecting Your Data","url":"https://house603.com/technuggets/vpn-wont-stop-ai-data-collection/","datePublished":"2026-10-21","description":"A VPN encrypts your network connection and hides your IP, but AI collection happens inside your account and app. Here is how to handle both."},{"@type":"ListItem","position":10,"name":"The Always-Listening Watch: What Apple's Audio Intelligence Means Under GDPR","url":"https://house603.com/technuggets/apple-watch-always-listening-gdpr/","datePublished":"2026-09-21","description":"Apple's newest watches listen all day. Apple says no audio is stored, but under GDPR a transcript of a bystander is still their personal data."},{"@type":"ListItem","position":11,"name":"Right-Sizing Cloud Compute: Cut 30 to 50% Off Your Bill Without Downtime","url":"https://house603.com/technuggets/cloud-right-sizing/","datePublished":"2026-08-12","description":"A metrics-driven method for matching instance type and count to real demand, with AWS CLI, Terraform, and scheduling examples."},{"@type":"ListItem","position":12,"name":"Static-First Web Architecture: Ship Fast Sites That Survive Traffic Spikes","url":"https://house603.com/technuggets/static-first-architecture/","datePublished":"2026-08-26","description":"Pre-render, cache at the edge, and isolate the few endpoints that truly need a server. Cache-control, nginx, and SWR examples."},{"@type":"ListItem","position":13,"name":"The Zero-Downtime Deployment Checklist for Small Teams","url":"https://house603.com/technuggets/zero-downtime-deployment/","datePublished":"2026-09-09","description":"A rehearsable, reversible release process a two-person team can run in daylight. systemd, nginx, and CI examples."}]}},{"@type":"WebApplication","@id":"https://house603.com/articles/#tools","name":"HOUSE603 Infrastructure Cost Estimator","url":"https://house603.com/articles/#tools","description":"Free browser-based cloud footprint modeler and right-sizing headroom calculator for vCPU, RAM, block storage, and network egress.","applicationCategory":"BusinessApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript. Requires HTML5.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://house603.com/articles/#faq","mainEntity":[{"@type":"Question","name":"What topics do HOUSE603 Articles cover?","acceptedAnswer":{"@type":"Answer","text":"HOUSE603 Articles provide senior engineering field notes on cloud infrastructure right-sizing, static-first web architecture, zero-downtime deployment pipelines, remote workforce AI retooling, and data protection under GDPR and ISO standards."}},{"@type":"Question","name":"Who writes and reviews the technical guides?","acceptedAnswer":{"@type":"Answer","text":"Guides are authored and reviewed by practicing software engineers and cybersecurity specialists at HOUSE603 holding credentials including ISO/IEC 27001 (Information Security) and ISO/IEC 27701 (Privacy Information Management)."}},{"@type":"Question","name":"How does the free Infrastructure Cost Estimator work?","acceptedAnswer":{"@type":"Answer","text":"The Infrastructure Cost Estimator models monthly on-demand compute, memory, storage, and egress pricing based on real-world multi-cloud benchmarks, showing right-sizing headroom of 30 to 50 percent directly in your browser without transmitting any personal data."}},{"@type":"Question","name":"How often are the articles updated?","acceptedAnswer":{"@type":"Answer","text":"Articles are maintained and updated as cloud provider instance pricing, regulatory frameworks (such as ISO 42001 and GDPR), and operational tooling change, with explicit last-modified timestamps on every guide."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://house603.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://house603.com/articles/"}]}]}</script>
-
+<script src="../article-page.js?v=qa603"></script>
 <script>
 (function(){
   "use strict";
-  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
-  var nav=document.getElementById('nav');
-  if(nav){var s=function(){nav.classList.toggle('scrolled',window.scrollY>40);};s();addEventListener('scroll',s,{passive:true});}
-  var menu=document.getElementById('menu'),burger=document.getElementById('burger');
-  if(burger&&menu){burger.addEventListener('click',function(){menu.classList.toggle('open');});menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open');});}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-  var prog=document.getElementById('prog');
-  if(prog){var sp=function(){var d=document.documentElement,mx=(d.scrollHeight-d.clientHeight)||1;prog.style.transform='scaleX('+(d.scrollTop/mx)+')';};sp();addEventListener('scroll',sp,{passive:true});}
-  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(fine&&!rm){document.querySelectorAll('.glass').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});});}
-  var modal=document.getElementById('ctaModal');
-  if(modal){var openM=function(e){if(e)e.preventDefault();modal.classList.add('open');};var closeM=function(){modal.classList.remove('open');};
-    document.querySelectorAll('[data-cta]').forEach(function(b){b.addEventListener('click',openM);});
-    var mc=document.getElementById('modalClose');if(mc)mc.addEventListener('click',closeM);
-    modal.addEventListener('click',function(e){if(e.target===modal)closeM();});}
+  function el(id){return document.getElementById(id);}
 
   /* ---- Category filter ---- */
-  var filts=document.querySelectorAll('.filt'),cards=document.querySelectorAll('.pcard-link');
+  var filts=document.querySelectorAll('.filt'),cards=document.querySelectorAll('#home ~ section.article-main .pcard-link');
   filts.forEach(function(b){b.addEventListener('click',function(){
     filts.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
     var f=b.getAttribute('data-filter');
     cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'':'none';});
   });});
 
-  /* ---- Store helper ---- */
+  /* ---- Local-only storage helper ---- */
   var Store={get:function(k,d){try{var v=localStorage.getItem('h6_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
     set:function(k,v){try{localStorage.setItem('h6_'+k,JSON.stringify(v));}catch(e){}}};
 
-  /* ---- Cost estimator ---- */
+  /* ---- Tool 01: Infrastructure Cost Estimator ---- */
   var RATES={vcpuHour:0.031,ramGbHour:0.0041,storageGbMonth:0.10,egressGb:0.085,dbFlat:65,dbPerGb:3.2};
   var PRESETS={starter:{inst:1,vcpu:2,ram:4,hours:730,store:50,egress:100,db:false},
     growth:{inst:3,vcpu:4,ram:8,hours:730,store:200,egress:500,db:true},
     dataheavy:{inst:6,vcpu:8,ram:32,hours:730,store:2000,egress:2000,db:true}};
   var F={inst:'e-inst',vcpu:'e-vcpu',ram:'e-ram',hours:'e-hours',store:'e-store',egress:'e-egress'};
-  function el(id){return document.getElementById(id);}
   function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
-  function compute(){
+  function computeCost(){
     var g=function(id){return parseFloat(el(id).value)||0;};
     var inst=g('e-inst'),vcpu=g('e-vcpu'),ram=g('e-ram'),hours=g('e-hours'),store=g('e-store'),egress=g('e-egress');
     var region=parseFloat(el('e-region').value)||1,db=el('e-db').checked;
@@ -296,45 +360,120 @@
     el('o-year').textContent=money(monthly*12);
     el('o-save').textContent=money(save)+' / mo';
     el('o-break').textContent='Compute '+money(comp)+' · Storage '+money(sc)+' · Egress '+money(ec)+(db?' · Database '+money(dc):'')+'. Right-sizing could return about '+money(save)+' per month. Indicative estimate only.';
-    saveState();
+    var st={};Object.keys(F).forEach(function(k){st[k]=el(F[k]).value;});st.region=el('e-region').value;st.db=el('e-db').checked;st.preset=el('e-preset').value;Store.set('est',st);
   }
-  function saveState(){var st={};Object.keys(F).forEach(function(k){st[k]=el(F[k]).value;});st.region=el('e-region').value;st.db=el('e-db').checked;st.preset=el('e-preset').value;Store.set('est',st);}
   function applyPreset(name){var p=PRESETS[name];if(!p)return;el('e-inst').value=p.inst;el('e-vcpu').value=p.vcpu;el('e-ram').value=p.ram;el('e-hours').value=p.hours;el('e-store').value=p.store;el('e-egress').value=p.egress;el('e-db').checked=p.db;}
   if(el('o-month')){
     var saved=Store.get('est',null);
     if(saved){Object.keys(F).forEach(function(k){if(saved[k]!=null)el(F[k]).value=saved[k];});if(saved.region)el('e-region').value=saved.region;el('e-db').checked=!!saved.db;if(saved.preset)el('e-preset').value=saved.preset;}
-    el('e-preset').addEventListener('change',function(){if(this.value!=='custom'){applyPreset(this.value);}compute();});
-    ['e-inst','e-vcpu','e-ram','e-hours','e-store','e-egress','e-region','e-db'].forEach(function(id){el(id).addEventListener('input',function(){el('e-preset').value='custom';compute();});});
-    compute();
+    el('e-preset').addEventListener('change',function(){if(this.value!=='custom'){applyPreset(this.value);}computeCost();});
+    ['e-inst','e-vcpu','e-ram','e-hours','e-store','e-egress','e-region','e-db'].forEach(function(id){el(id).addEventListener('input',function(){el('e-preset').value='custom';computeCost();});});
+    computeCost();
   }
 
-  /* ---- Consent + AdSense (Consent Mode v2 + head verification) ---- */
-  var CONFIG={adsenseClient:'ca-pub-9118555801196013'};
-  var consent=document.getElementById('consent'), adsLoaded=!!document.querySelector('script[src*="adsbygoogle.js"]');
-  function updateConsent(mode){
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){window.dataLayer.push(arguments);}
-    if(mode==='all'){
-      gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+  /* ---- Tool 02: ISO/IEC 42001 & SOC 2 Readiness Self-Check Scorer ---- */
+  var GAPS={
+    s2_pr:{label:'Enforce GitHub/GitLab branch protection on main including admins (SOC 2 CC8.1)',href:'../technuggets/soc2-type-ii-engineering-controls/index.html'},
+    s2_iam:{label:'Mandate SSO + phishing-resistant MFA and run a 15-minute quarterly access review (SOC 2 CC6.2)',href:'../technuggets/soc2-type-ii-engineering-controls/index.html'},
+    ai_reg:{label:'Commit a machine-readable ai-registry.yaml tracking every LLM API & owner (ISO 42001 Clause 4.2)',href:'../technuggets/iso-42001-ai-governance-checklist/index.html'},
+    ai_pii:{label:'Add pre-inference PII redaction middleware before third-party model calls (ISO 42001 Annex A.7)',href:'../technuggets/iso-42001-ai-governance-checklist/index.html'},
+    ai_ret:{label:'Move production prompts onto enterprise zero-data-retention API contracts (ISO 42001 Clause 7)',href:'../technuggets/vpn-wont-stop-ai-data-collection/index.html'},
+    s2_oidc:{label:'Replace static cloud IAM keys in CI runners with short-lived OIDC tokens (SOC 2 CC6.1)',href:'../technuggets/soc2-type-ii-engineering-controls/index.html'},
+    s2_bak:{label:'Isolate backups in a separate vault account under S3 Object Lock Compliance Mode (SOC 2 A1.2)',href:'../technuggets/ransomware-immutable-backup-architecture/index.html'},
+    s2_log:{label:'Stream CloudTrail, auth, and proxy logs to append-only central storage (SOC 2 CC7.2)',href:'../technuggets/api-security-hardening-guide/index.html'},
+    ai_imp:{label:'Complete weighted AI System Impact Assessments prior to feature launches (ISO 42001 Clause 6.1.4)',href:'../technuggets/iso-42001-ai-governance-checklist/index.html'},
+    ai_hum:{label:'Enforce confidence-threshold human review and a single-flag kill switch (ISO 42001 Annex A.9)',href:'../technuggets/iso-42001-ai-governance-checklist/index.html'}
+  };
+  var PRIORITY_ORDER=['s2_pr','s2_iam','ai_reg','ai_pii','ai_ret','s2_oidc','s2_bak','s2_log','ai_imp','ai_hum'];
+  var RPRESETS={
+    seed:['s2_pr','s2_iam','ai_ret'],
+    soc2:['s2_pr','s2_oidc','s2_log','s2_bak','s2_iam'],
+    full:PRIORITY_ORDER.slice(),
+    clear:[]
+  };
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-rc]'));
+  function computeReadiness(){
+    var isoOn=0,socOn=0,state={};
+    boxes.forEach(function(cb){
+      var k=cb.getAttribute('data-rc'),dom=cb.getAttribute('data-domain');
+      state[k]=cb.checked;
+      if(cb.checked){if(dom==='iso')isoOn++;else socOn++;}
+    });
+    var totalPct=Math.round(((isoOn+socOn)/10)*100);
+    var isoPct=isoOn*20, socPct=socOn*20;
+    el('r-total').textContent=totalPct+'%';
+    el('r-iso-count').textContent=isoOn+' / 5 active';
+    el('r-soc-count').textContent=socOn+' / 5 active';
+    el('r-iso-pct').textContent=isoPct+'%';
+    el('r-soc-pct').textContent=socPct+'%';
+    el('r-iso-bar').style.width=isoPct+'%';
+    el('r-soc-bar').style.width=socPct+'%';
+
+    var tierEl=el('r-tier');
+    if(totalPct>=80){tierEl.textContent='Audit-Ready Baseline';tierEl.className='tier-pill t-ready';}
+    else if(totalPct>=50){tierEl.textContent='Substantial Coverage';tierEl.className='tier-pill t-sub';}
+    else if(totalPct>=20){tierEl.textContent='Developing Controls';tierEl.className='tier-pill t-dev';}
+    else{tierEl.textContent='Foundational Gap';tierEl.className='tier-pill t-dev';}
+
+    var gapUl=el('r-gaps');gapUl.innerHTML='';
+    var missing=PRIORITY_ORDER.filter(function(k){return !state[k];});
+    if(missing.length===0){
+      var li=document.createElement('li');
+      li.textContent='All 10 baseline engineering controls are active. Next step: run a 90-day Type II / Stage 1 evidence sampling rehearsal.';
+      gapUl.appendChild(li);
     }else{
-      window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.requestNonPersonalizedAds=1;
-      gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+      missing.slice(0,3).forEach(function(k){
+        var item=GAPS[k],li=document.createElement('li'),a=document.createElement('a');
+        a.href=item.href;a.textContent='Read guide';
+        li.textContent=item.label+' (';
+        li.appendChild(a);
+        li.appendChild(document.createTextNode(')'));
+        gapUl.appendChild(li);
+      });
     }
+    Store.set('readiness',state);
   }
-  function loadAds(mode){
-    updateConsent(mode);
-    if(adsLoaded||!CONFIG.adsenseClient)return;adsLoaded=true;
-    var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
-    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(CONFIG.adsenseClient);
-    document.head.appendChild(s);
+
+  if(boxes.length){
+    var rSaved=Store.get('readiness',null);
+    if(rSaved){boxes.forEach(function(cb){var k=cb.getAttribute('data-rc');if(rSaved[k]!=null)cb.checked=!!rSaved[k];});}
+    else{['s2_pr','s2_iam','ai_ret','s2_log'].forEach(function(k){var cb=document.querySelector('input[data-rc="'+k+'"]');if(cb)cb.checked=true;});}
+    boxes.forEach(function(cb){cb.addEventListener('change',function(){
+      document.querySelectorAll('[data-rpreset]').forEach(function(b){b.classList.remove('active');});
+      computeReadiness();
+    });});
+    document.querySelectorAll('[data-rpreset]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var p=RPRESETS[btn.getAttribute('data-rpreset')]||[];
+        document.querySelectorAll('[data-rpreset]').forEach(function(b){b.classList.remove('active');});
+        btn.classList.add('active');
+        boxes.forEach(function(cb){cb.checked=p.indexOf(cb.getAttribute('data-rc'))!==-1;});
+        computeReadiness();
+      });
+    });
+    var copyBtn=el('r-copy');
+    if(copyBtn){
+      copyBtn.addEventListener('click',function(){
+        var lines=['# HOUSE603 ISO/IEC 42001 & SOC 2 Readiness Summary',
+          'Date: '+new Date().toISOString().slice(0,10),
+          'Overall Score: '+el('r-total').textContent+' ('+el('r-tier').textContent+')',
+          'ISO/IEC 42001 (AIMS): '+el('r-iso-pct').textContent+' | SOC 2 Type II: '+el('r-soc-pct').textContent,''];
+        boxes.forEach(function(cb){
+          var title=cb.parentNode.querySelector('b').textContent;
+          lines.push((cb.checked?'- [x] ':'- [ ] ')+title);
+        });
+        lines.push('','Source: https://house603.com/articles/#readiness-scorer');
+        var md=lines.join('\n');
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(md).then(function(){
+            var orig=copyBtn.textContent;copyBtn.textContent='Copied Markdown!';
+            setTimeout(function(){copyBtn.textContent=orig;},1800);
+          });
+        }
+      });
+    }
+    computeReadiness();
   }
-  function setConsent(v){Store.set('consent',v);if(consent)consent.classList.remove('show');if(v==='all')loadAds('all');else if(v==='essential')loadAds('essential');else updateConsent('reject');}
-  var c=Store.get('consent',null);
-  if(c==='all')loadAds('all'); else if(c==='essential')loadAds('essential'); else if(c==='reject')updateConsent('reject'); else if(consent)consent.classList.add('show');
-  var ca=document.getElementById('c-accept'),ce=document.getElementById('c-ess'),cr=document.getElementById('c-rej');
-  if(ca)ca.addEventListener('click',function(){setConsent('all');});
-  if(ce)ce.addEventListener('click',function(){setConsent('essential');});
-  if(cr)cr.addEventListener('click',function(){setConsent('reject');});
 })();
 </script>
 </body></html>
