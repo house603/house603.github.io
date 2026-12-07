@@ -5,13 +5,21 @@
   <link href="https://house603.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://house603.com/articles/" rel="alternate" type="text/html"/>
   <id>https://house603.com/articles/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-07T09:00:00Z</updated>
   <author>
     <name>Omobolade Odeniyi</name>
     <uri>https://house603.com/about.html#leadership</uri>
   </author>
   <rights>Copyright (c) 2026 HOUSE603 Ventures (BN: 6878220)</rights>
 
+  <entry>
+    <title>Did AI Really Break the Internet's Encryption?</title>
+    <link href="https://house603.com/technuggets/did-ai-break-encryption/" rel="alternate" type="text/html"/>
+    <id>https://house603.com/technuggets/did-ai-break-encryption/</id>
+    <published>2026-12-07T09:00:00Z</published>
+    <updated>2026-12-07T09:00:00Z</updated>
+    <summary>Separating the late-2026 AI decryption panic from empirical cryptographic reality: Anthropic's galactic lattice proofs, CIRG and Cloudflare audits, the 2-5 December NSA and lab disclosures, and why 2027 post-quantum deadlines moved forward.</summary>
+  </entry>
   <entry>
     <title>Piracy or Protest?</title>
     <link href="https://house603.com/technuggets/piracy-or-protest/" rel="alternate" type="text/html"/>
