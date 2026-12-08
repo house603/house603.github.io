@@ -58,4 +58,36 @@
   /* Google certified Privacy & Messaging (IAB TCF v2.2 / US States) queue ready */
   window.googlefc = window.googlefc || {};
   window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+
+  /* Deterministic Google AdSense zone controller (ca-pub-9118555801196013).
+     Auto Ads operates automatically via adsbygoogle.js once active.
+     To pin manual units into [data-ad-zone] containers across all briefings,
+     populate the 10-digit slot IDs below from Google AdSense -> Ads -> By ad unit. */
+  var ADSENSE_CLIENT = 'ca-pub-9118555801196013';
+  var ADSENSE_SLOTS = {
+    'mid-article': '',
+    'post-article': ''
+  };
+  document.querySelectorAll('.adslot[data-ad-zone]').forEach(function (box) {
+    var zone = box.getAttribute('data-ad-zone');
+    var slotId = ADSENSE_SLOTS[zone];
+    if (!slotId) return;
+    var lbl = document.createElement('span');
+    lbl.className = 'ad-label';
+    lbl.textContent = 'Advertisement';
+    var ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.setAttribute('data-ad-client', ADSENSE_CLIENT);
+    ins.setAttribute('data-ad-slot', slotId);
+    if (zone === 'mid-article') {
+      ins.setAttribute('data-ad-layout', 'in-article');
+      ins.setAttribute('data-ad-format', 'fluid');
+    } else {
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+    }
+    box.appendChild(lbl);
+    box.appendChild(ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
 })();
