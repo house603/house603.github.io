@@ -5,13 +5,21 @@
   <link href="https://house603.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://house603.com/articles/" rel="alternate" type="text/html"/>
   <id>https://house603.com/articles/</id>
-  <updated>2026-12-07T09:00:00Z</updated>
+  <updated>2026-12-15T09:00:00Z</updated>
   <author>
     <name>Omobolade Odeniyi</name>
     <uri>https://house603.com/about.html#leadership</uri>
   </author>
   <rights>Copyright (c) 2026 HOUSE603 Ventures (BN: 6878220)</rights>
 
+  <entry>
+    <title>Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate</title>
+    <link href="https://house603.com/technuggets/cbn-2027-data-localisation-architecture/" rel="alternate" type="text/html"/>
+    <id>https://house603.com/technuggets/cbn-2027-data-localisation-architecture/</id>
+    <published>2026-12-15T09:00:00Z</published>
+    <updated>2026-12-15T09:00:00Z</updated>
+    <summary>Engineering guide for the January 1, 2027 CBN payment data localisation deadline under Circular PSS/DIR/PUB/CIR/001/004: eliminating shadow offshore leakage, split-plane residency topology, domestic HSM key custody, and 17-day vs. 90-day triage.</summary>
+  </entry>
   <entry>
     <title>Did AI Really Break the Internet's Encryption?</title>
     <link href="https://house603.com/technuggets/did-ai-break-encryption/" rel="alternate" type="text/html"/>

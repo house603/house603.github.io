@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="description" content="Engineering guide for the January 1, 2027 CBN data localisation deadline under Circular PSS/DIR/PUB/CIR/001/004: eliminating shadow offshore PII leakage, split-plane residency architecture, key custody, and 17-day vs. 90-day cutover triage."><title>Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate | HOUSE603</title><link rel="canonical" href="https://house603.com/technuggets/cbn-2027-data-localisation-architecture/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Omobolade Odeniyi, HOUSE603 Ventures"><meta name="keywords" content="CBN data localisation deadline 2027, PSS/DIR/PUB/CIR/001/004, Nigeria payments data residency, NDPA 2023 GAID 2025, sovereign cloud architecture, split-plane PII tokenisation, local HSM key custody, ISO 27701"><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta property="og:type" content="article"><meta property="og:url" content="https://house603.com/technuggets/cbn-2027-data-localisation-architecture/"><meta property="og:title" content="Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate"><meta property="og:description" content="Why moving your primary database onshore is only half the job under Circular PSS/DIR/PUB/CIR/001/004, where shadow offshore leakage hides, and how to ship a split-plane sovereign architecture."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate"><meta name="twitter:description" content="Eliminating shadow offshore leakage, securing domestic key custody, and navigating the January 1, 2027 CBN payment data localisation deadline."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../../styles.css?v=qa603"><link rel="stylesheet" href="../../article.css?v=qa604"><link rel="alternate" type="application/atom+xml" title="HOUSE603 Engineering Field Notes" href="https://house603.com/feed.xml"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','ads_data_redaction',true);window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
+<div id="prog" class="prog"></div><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+<nav class="bar" id="nav"><a href="../../" aria-label="HOUSE603 home"><img class="logo" src="../../logo.png" alt="HOUSE603"></a><ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../services.html">Services</a></li><li><a href="../../articles/" class="active">Articles</a></li><li><a href="../../contact.html">Contact</a></li><li><a href="#" class="navcta" data-cta>Work with us</a></li></ul><button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
+
+<main class="article-main"><div class="wrap"><article class="article">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep">/</span><a href="../../articles/">Articles</a><span class="sep">/</span><span class="here">Data Protection</span></nav>
+  <span class="kicker">Data Protection &middot; Cloud Sovereignty</span>
+  <h1>Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate</h1>
+  <p class="article-sub" style="font-size:clamp(17px,2.2vw,20px);line-height:1.4;color:var(--soft);margin-top:-10px;margin-bottom:20px">Why Moving Your Primary Database Onshore Is Only Half the Job, Where Offshore Shadow Leakage Hides, and a Split-Plane Architecture for Sovereign Compliance</p>
+  <div class="byline"><span class="avatar">OO</span><span class="who"><b><a href="../../about.html#leadership" style="color:inherit;text-decoration:none">Omobolade Odeniyi</a></b><span>Lead Contributor, HOUSE603 &middot; ISO/IEC 27001, 27701, 42001</span></span></div>
+  <div class="meta-line">Published 15 Dec 2026 &middot; 10 min read</div>
+
+<aside class="quick-answer"><div class="qa-label">Quick answer (Executive summary)</div><p>Under Central Bank of Nigeria (CBN) Circular <code>PSS/DIR/PUB/CIR/001/004</code>, issued on 15 June 2026, all payment transaction data, linked customer PII (<code>BVN</code>, <code>NIN</code>, KYC records), transaction logs, audit trails, key custody, and backups generated within Nigeria must be stored and managed inside Nigeria by <strong>1 January 2027</strong>, now 17 days away. Simply lifting and shifting a primary Postgres or MySQL cluster to an onshore Tier-III data centre is not enough to pass an audit if application error trackers, cloud snapshots, KMS keys, fraud webhooks, or offshore admin consoles continue replicating raw payment data outside the border. Compliance requires a strict split-plane architecture: keeping all stateful payment data, keys, backups, and IAM control planes inside domestic borders, while interposing a deterministic PII scrubbing and egress policy gateway in front of any permitted non-sovereign telemetry or static edge delivery.</p></aside>
+
+  <div class="article-body">
+    <p>On <strong>15 June 2026</strong>, the Central Bank of Nigeria&rsquo;s Payments System Supervision Department issued <strong>Circular <code>PSS/DIR/PUB/CIR/001/004</code></strong> (<em>&ldquo;Introduction of Market Structure Requirements, Data Localisation, Ultimate Beneficial Ownership Disclosure, and Systemic Oversight Measures in the Nigeria Payments System&rdquo;</em>), signed by Director Rakiya O. Yusuf. Unlike older policy position papers that left migration timelines open-ended, this directive set a hard operational cutover: <strong>1 January 2027</strong>.</p>
+
+    <p>Seventeen days out from that cutover, CBN and NITDA officials have repeatedly confirmed that the deadline is non-negotiable and carries no automatic blanket extension. Yet across technical assessments of Nigerian banks, Payment Solution Service Providers (PSSPs), Mobile Money Operators (MMOs), switching companies, and cross-border fintechs, the biggest failure mode we see at HOUSE603 is not outright inaction. Teams <em>did</em> rent onshore racks or local cloud capacity. What catches them off guard during regulatory inspection is <strong>shadow offshore leakage</strong>: the error-tracking SDKs, automated database snapshots, third-party fraud webhooks, offshore cloud KMS keys, and remote CI/CD debug sessions that quietly ship regulated payment records abroad every minute.</p>
+
+    <nav class="toc-box" aria-label="Table of contents"><div class="toc-label">On this page</div><ol><li><a href="#s1"><span class="toc-num">01.</span><span>What CBN Circular PSS/DIR/PUB/CIR/001/004 Actually Requires (and the 2027 Global Wave)</span></a></li><li><a href="#s2"><span class="toc-num">02.</span><span>Six Hidden Offshore Leakage Vectors That Break Localisation Audits</span></a></li><li><a href="#s3"><span class="toc-num">03.</span><span>Reference Architecture: Split-Plane Sovereign Residency Topology</span></a></li><li><a href="#s4"><span class="toc-num">04.</span><span>Key Custody, Administrative Control Planes, and Dual-Site In-Country DR</span></a></li><li><a href="#s5"><span class="toc-num">05.</span><span>An Honest 17-Day Triage vs. 90-Day Architectural Roadmap</span></a></li><li><a href="#s6"><span class="toc-num">06.</span><span>Turning Forced Localisation Into Portable Cloud Sovereignty</span></a></li></ol></nav>
+
+    <h2 id="s1">1. What CBN Circular PSS/DIR/PUB/CIR/001/004 Actually Requires (and the 2027 Global Wave)</h2>
+
+    <p>Under Circular <code>PSS/DIR/PUB/CIR/001/004</code>, every licensed participant in the Nigerian payments ecosystem, including Deposit Money Banks (DMBs), Microfinance Banks (MFBs), Payment Service Banks (PSBs), Mobile Money Operators (MMOs), switching and processing companies, Payment Solution Service Providers (PSSPs), Payment Terminal Service Providers (PTSPs), and Super Agents, must ensure that payment transaction data generated in Nigeria stays stored and managed within Nigeria across its entire lifecycle.</p>
+
+    <p>Crucially, &ldquo;payment transaction data&rdquo; extends far beyond rows in a settlement ledger. Regulatory scope covers four distinct engineering layers:</p>
+
+    <ul>
+      <li><strong>Primary processing and storage:</strong> Production relational databases, message queues, settlement ledgers, and card or wallet switch state.</li>
+      <li><strong>Identity and KYC records:</strong> Bank Verification Numbers (<code>BVN</code>), National Identification Numbers (<code>NIN</code>), customer names, account numbers, and scanned onboarding documents.</li>
+      <li><strong>Operational and security telemetry:</strong> API gateway request logs, webhook retry payloads, fraud scoring traces, SIEM indices, and audit logs.</li>
+      <li><strong>Control and continuity planes:</strong> Encryption keys (<code>KMS</code> / <code>HSM</code>), identity and access management (<code>IAM</code>) directories, administrative jump hosts, and disaster recovery (<code>DR</code>) backups.</li>
+    </ul>
+
+    <p>Outsourcing infrastructure to a third-party SaaS vendor or global hyperscaler does not shift statutory accountability. That domestic mandate sits directly alongside Nigeria&rsquo;s privacy legislation, the <strong>Nigeria Data Protection Act (NDPA) 2023</strong> and the NDPC&rsquo;s <strong>General Application and Implementation Directive (GAID) 2025</strong>, and lands right at the start of a stacked 2027 global sovereign-data calendar:</p>
+
+    <ul>
+      <li><strong>1 January 2027 (Nigeria):</strong> CBN Circular <code>PSS/DIR/PUB/CIR/001/004</code> mandatory domestic storage, processing, and administrative residency across Nigerian payment systems.</li>
+      <li><strong>12 January 2027 (European Union):</strong> EU Data Act Regulation <code>(EU) 2023/2854</code> Article 29 eliminates cloud switching and data egress fees, making multi-provider portability legally enforceable.</li>
+      <li><strong>16 January 2027 (Indonesia):</strong> Government Regulation No. 33 of 2026 (<code>GR 33/2026</code>) enters force with strict 72-hour breach reporting, DPO/DPIA duties, and cross-border controls alongside onshore financial DR mandates.</li>
+      <li><strong>13 May 2027 (India):</strong> Digital Personal Data Protection (<code>DPDP</code>) Rules Phase III enters full enforcement, bringing severe security-failure penalties for non-compliant fiduciaries.</li>
+      <li><strong>1 July 2027 (Vietnam):</strong> Vietnam&rsquo;s Data Security Law enters force with a 5-tier risk classification regime and strict cross-border transfer approvals.</li>
+    </ul>
+
+    <p>Engineers designing once for deterministic residency, verifiable key custody, and cloud portability solve 2027 regulatory compliance across multiple markets rather than patching regional exceptions one audit at a time.</p>
+
+    <h2 id="s2">2. Six Hidden Offshore Leakage Vectors That Break Localisation Audits</h2>
+
+    <p>Most fintech stacks built between 2019 and 2025 were wired for developer speed on single-region offshore hyperscalers (typically <code>eu-west-1</code> or <code>us-east-1</code>). When leadership instructs engineering to move hosting to Lagos before January, migrating the application containers and primary database leaves six silent offshore data flows intact:</p>
+
+    <div class="table-wrap">
+      <table class="article-table">
+        <caption>Data Localisation Leakage Audit Matrix: Shadow Offshore Flows vs. Deterministic Controls</caption>
+        <thead>
+          <tr>
+            <th scope="col">Shadow Leakage Vector</th>
+            <th scope="col">Why It Breaks Audits</th>
+            <th scope="col">Deterministic Engineering Fix</th>
+            <th scope="col">Audit Evidence Generated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-title">APM, Crash &amp; Log Aggregators</span><span class="cell-desc">External SaaS error &amp; trace SDKs</span></td>
+            <td>Unredacted tracebacks capture <code>BVN</code>, <code>NIN</code>, email, bearer tokens, and raw payment JSON outside Nigeria</td>
+            <td>Self-host log pipelines onshore or scrub PII in a domestic OpenTelemetry collector using <code>customer_token</code> UUIDs</td>
+            <td>Collector config (<code>otel-collector.yaml</code>) &amp; CI test blocking raw PII fields</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Cross-Region Cloud Snapshots</span><span class="cell-desc">Offshore DR volumes &amp; S3 replication</span></td>
+            <td>Full point-in-time ledger backups persist in foreign object buckets after primary DB migration</td>
+            <td>Migrate snapshots and <code>WORM</code> Object Lock vaults into Nigerian Tier-III facilities across two distinct zones</td>
+            <td>Vault bucket policy &amp; timed quarterly domestic restore drill logs</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Offshore KMS / HSM Key Custody</span><span class="cell-desc">Master keys in foreign cloud regions</span></td>
+            <td>Cryptographic control plane and key audit logs remain subject to offshore region dependencies</td>
+            <td>Deploy domestic <code>HSM</code> or onshore <code>KMS</code> under NIST SP 800-57 custody with local split-knowledge ceremonies</td>
+            <td>Signed key ceremony log &amp; IAM policy pinning key region to domestic HSM</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Third-Party Fraud &amp; KYC Webhooks</span><span class="cell-desc">Unfiltered external SaaS APIs</span></td>
+            <td>Sending unmasked customer names, IDs, and transaction histories abroad breaches residency boundaries</td>
+            <td>Interpose a split-plane tokenisation broker emitting opaque <code>customer_token</code> surrogates and minimal hashes</td>
+            <td>Versioned <code>residency-egress-policy.yaml</code> &amp; strict payload schemas</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Offshore Admin SSH &amp; CSV Exports</span><span class="cell-desc">Contractor &amp; dev endpoint pulls</span></td>
+            <td>Offshore direct read/download constitutes offshore processing on unapproved laptops</td>
+            <td>Require domestic bastion VDI, short-lived OIDC tokens, and masked synthetic data outside prod</td>
+            <td>Central bastion session audit log &amp; IAM bulk-export deny policy</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Global CDN API Response Caching</span><span class="cell-desc">Cached receipts at offshore POPs</span></td>
+            <td>Edge nodes outside Nigeria temporarily store customer receipt payloads, names, or balances</td>
+            <td>Enforce <code>Cache-Control: private, no-store</code> on <code>/api/*</code> routes; cache static versioned UI assets only</td>
+            <td>Automated CI header verification blocking cacheable auth responses</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adslot" data-ad-zone="mid-article" aria-label="Advertisement"></div>
+
+    <h2 id="s3">3. Reference Architecture: Split-Plane Sovereign Residency Topology</h2>
+
+    <p>Clean compliance under Circular <code>PSS/DIR/PUB/CIR/001/004</code> does not require tearing down modern web frontends or isolating static JavaScript bundles from global edge delivery. It requires cleanly severing the <strong>In-Country Sovereign Data Plane</strong> from any <strong>Permitted Stateless &amp; Anonymised Plane</strong> via a deterministic scrubbing and egress gateway:</p>
+
+    <figure>
+      <svg viewBox="0 0 820 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram showing Nigeria in-country sovereign Tier-III primary and local DR data planes isolated behind a deterministic PII scrubbing and egress policy gateway blocking offshore leakage.">
+        <style>
+          .d-t{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#F3EEE4}
+          .d-s{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#C7BFB1}
+          .d-m{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#8B8375;letter-spacing:0.3px}
+          .d-r{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#EE6E1E;letter-spacing:0.6px}
+          .d-g{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#9fd39f;letter-spacing:0.6px}
+          .d-b{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#ff8a8e;letter-spacing:0.5px}
+        </style>
+        <rect width="820" height="448" rx="16" fill="#141210" stroke="#252321" stroke-width="1.5"/>
+
+        <rect x="24" y="24" width="388" height="400" rx="12" fill="#1A1816" stroke="rgba(159,211,159,0.34)" stroke-width="1.5"/>
+        <text class="d-g" x="42" y="52" font-size="10" font-weight="700">IN-COUNTRY SOVEREIGN PLANE (NIGERIA)</text>
+        <text class="d-s" x="42" y="71" font-size="11.5">Tier-III Primary &amp; Separate-Grid Local DR</text>
+
+        <rect x="42" y="90" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="114" font-size="12.5" font-weight="600">1. Primary Payment &amp; Ledger Zone</text>
+        <text class="d-m" x="56" y="133" font-size="9.5">Postgres Ledger &middot; Settlement Queue &middot; Switch</text>
+
+        <rect x="42" y="160" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="184" font-size="12.5" font-weight="600">2. BVN / NIN Token Vault &amp; Domestic HSM</text>
+        <text class="d-m" x="56" y="203" font-size="9.5">KEK/DEK Custody (NIST SP 800-57) &middot; KYC Blobs</text>
+
+        <rect x="42" y="230" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="254" font-size="12.5" font-weight="600">3. Local SIEM, Bastion IAM &amp; Audit Logs</text>
+        <text class="d-m" x="56" y="273" font-size="9.5">Unmasked Telemetry Stays Inside Lagos / Abuja</text>
+
+        <rect x="42" y="300" width="352" height="106" rx="8" fill="rgba(159,211,159,0.10)" stroke="rgba(159,211,159,0.38)"/>
+        <text class="d-g" x="56" y="325" font-size="10.5" font-weight="700">SECONDARY IN-COUNTRY DR SITE</text>
+        <text class="d-s" x="56" y="346" font-size="11.5">Distinct Power Grid &amp; Carrier Path (ISO 22301)</text>
+        <text class="d-m" x="56" y="368" font-size="9.5">Encrypted Sync Replica + WORM Object Lock Vault</text>
+        <text class="d-m" x="56" y="388" font-size="9.5">Zero offshore RDS snapshots or root IAM keys</text>
+
+        <rect x="434" y="24" width="362" height="196" rx="12" fill="#1A1816" stroke="rgba(238,110,30,0.42)" stroke-width="1.5"/>
+        <text class="d-r" x="452" y="52" font-size="10" font-weight="700">EGRESS &amp; PII SCRUBBING GATEWAY</text>
+        <text class="d-s" x="452" y="71" font-size="11.5">Default-Deny Border Enforcement</text>
+
+        <rect x="452" y="90" width="326" height="52" rx="8" fill="#221E1C" stroke="#3D3128"/>
+        <text class="d-t" x="466" y="112" font-size="12" font-weight="600">1. Tokenisation &amp; Log Redactor</text>
+        <text class="d-m" x="466" y="130" font-size="9.5">Maps BVN/NIN to opaque customer_token UUID</text>
+
+        <rect x="452" y="152" width="326" height="52" rx="8" fill="#221E1C" stroke="#3D3128"/>
+        <text class="d-t" x="466" y="174" font-size="12" font-weight="600">2. CI/CD Policy &amp; VPC Allowlist Gate</text>
+        <text class="d-m" x="466" y="192" font-size="9.5">Blocks non-NG storage targets before merge</text>
+
+        <rect x="434" y="236" width="362" height="86" rx="12" fill="rgba(232,25,31,0.11)" stroke="rgba(232,25,31,0.48)" stroke-width="1.5"/>
+        <text class="d-b" x="452" y="262" font-size="10" font-weight="700">BLOCKED AT SOVEREIGN BORDER</text>
+        <text class="d-s" x="452" y="284" font-size="11.5">Raw BVN/NIN, PAN JSON, stack-trace PII</text>
+        <text class="d-m" x="452" y="304" font-size="9.5">Offshore DB snapshots, foreign KMS, bulk CSVs</text>
+
+        <rect x="434" y="338" width="362" height="86" rx="12" fill="#1A1816" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+        <text class="d-t" x="452" y="364" font-size="12" font-weight="600">Permitted Offshore Stateless Layer</text>
+        <text class="d-s" x="452" y="384" font-size="11">Versioned static JS/CSS edge assets only</text>
+        <text class="d-m" x="452" y="404" font-size="9.5">Anonymised OTel counts &middot; /api/* strictly no-store</text>
+      </svg>
+      <figcaption>Split-plane sovereign residency topology: Keeping ledger DBs, BVN/NIN vaults, HSM keys, and SIEM telemetry inside Nigerian Tier-III zones behind a default-deny egress policy.</figcaption>
+    </figure>
+
+    <p>Two lightweight configuration artifacts enforce this boundary inside version-controlled infrastructure so compliance does not drift quietly during future product releases. First, define permitted domestic zones, sovereign data classes, and blocked egress fields in a policy manifest validated on every CI run:</p>
+
+    <pre><code># residency-egress-policy.yaml (enforced in CI &amp; VPC egress proxy)
+policy_version: "2027.1"
+jurisdiction: "CBN-PSS-DIR-PUB-CIR-001-004"
+sovereign_zones:
+  primary_dc: "ng-lagos-tier3-a"
+  dr_dc: "ng-abuja-tier3-b"
+mandatory_in_country:
+  - primary_ledger_db
+  - bvn_nin_token_vault
+  - kms_hsm_master_keys
+  - siem_and_transaction_logs
+  - backup_worm_snapshots
+egress_gateway:
+  default_action: "DENY"
+  allowed_external_categories:
+    - static_cdn_versioned_assets
+    - anonymised_otel_counts_only
+  blocked_fields_on_egress:
+    - bvn
+    - nin
+    - primary_account_number
+    - card_pan
+    - account_holder_name</code></pre>
+
+    <p>Second, decouple structured operational metrics and webhook diagnostics from personal identifiers using opaque <code>customer_token</code> UUIDs resolved exclusively inside the domestic vault:</p>
+
+    <pre><code># sovereign_telemetry.py - enforce split-plane log &amp; webhook hygiene
+import re
+import uuid
+
+RAW_ID_PATTERN = re.compile(r"\b\d{11}\b")  # catches 11-digit BVN / NIN patterns
+
+def emit_audit_metric(logger, *, customer_token: uuid.UUID, amount_kobo: int, status: str, trace_note: str) -&gt; None:
+    """Emit structured operational telemetry safe for split-plane observability."""
+    if RAW_ID_PATTERN.search(trace_note):
+        raise ValueError("Residency violation: potential 11-digit BVN/NIN in outbound trace_note")
+
+    logger.info({
+        "event": "payment_settled",
+        "customer_token": str(customer_token),  # opaque surrogate; resolves only in NG vault
+        "amount_kobo": amount_kobo,
+        "status": status,
+        "trace_note": trace_note,
+    })</code></pre>
+
+    <h2 id="s4">4. Key Custody, Administrative Control Planes, and Dual-Site In-Country DR</h2>
+
+    <p>Moving disk volumes onshore while leaving cryptographic keys or root identities offshore creates nominal residency without sovereign control. Under <a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" target="_blank" rel="noopener"><strong>NIST SP 800-57</strong></a> key-management guidance and <a href="https://www.iso.org/standard/75106.html" target="_blank" rel="noopener"><strong>ISO 22301:2019</strong></a> business continuity principles, three non-storage boundaries close that gap:</p>
+
+    <ol>
+      <li><strong>Keep encryption key custody domestic:</strong> Generate and store Key Encryption Keys (<code>KEK</code>) inside in-country <code>HSM</code> partitions or onshore sovereign <code>KMS</code> clusters. Wherever foreign orchestration tools remain in place at the compute layer during transition, enforce Hold Your Own Key (<code>HYOK</code>) backed by domestic hardware so stored snapshots cannot be decrypted outside local jurisdiction.</li>
+      <li><strong>Eliminate offshore administrative bypasses:</strong> Regulators inspect who holds unmasked read and export access alongside where volumes physically sit. Lock direct <code>psql</code>, object-store reads, and console access behind hardware MFA (<code>FIDO2/WebAuthn</code>) inside domestic bastion hosts, and strip bulk production download privileges from developer workstations.</li>
+      <li><strong>Build dual-site in-country continuity:</strong> Hosting both production and backups inside the same Victoria Island or Ikeja building trades cross-border dependency for single-facility concentration risk. Replicate asynchronously into a secondary Nigerian Tier-III facility on an independent power and fibre path, and verify clean-room staging restores every quarter.</li>
+    </ol>
+
+    <h2 id="s5">5. An Honest 17-Day Triage vs. 90-Day Architectural Roadmap</h2>
+
+    <p>With 17 days remaining until <strong>1 January 2027</strong>, no regulated institution with complex payment workflows should attempt a risky overnight big-bang database cutover that compromises settlement integrity. Separate achievable pre-deadline containment controls from Q1 2027 structural re-platforming:</p>
+
+    <ul>
+      <li><strong>Days 1 to 17 (Immediate Pre-Jan-1 Containment &amp; Residency Cutover):</strong> Map every store holding <code>BVN</code>, <code>NIN</code>, ledger records, and payment webhooks; shift database backups, point-in-time recovery archives, and audit logs to domestic Nigerian Tier-III storage; enable PII scrubbing across all error-tracking and APM SDKs; lock production egress behind explicit allowlists and <code>Cache-Control: private, no-store</code> API headers; verify Ultimate Beneficial Ownership (<code>UBO</code>) documentation under Circular <code>PSS/DIR/PUB/CIR/001/004</code>; and assemble an auditable remediation dossier aligned with <a href="https://ndpc.gov.ng/" target="_blank" rel="noopener">NDPA 2023 / GAID 2025</a>.</li>
+      <li><strong>Days 18 to 90 (Q1 2027 Structural Sovereignty Hardening):</strong> Complete migration of remaining offshore read replicas, analytics warehouses, and staging environments running on anonymised dumps onto domestic infrastructure; finish split-knowledge domestic <code>HSM</code> key-custody ceremonies; and execute a full timed failover drill from Primary Tier-III to Secondary In-Country DR with documented <code>RPO</code> and <code>RTO</code> validation.</li>
+    </ul>
+
+    <h2 id="s6">6. Turning Forced Localisation Into Portable Cloud Sovereignty</h2>
+
+    <p>Engineering leaders often view data localisation purely as a compliance tax. Architected properly, it resolves two larger operational risks at the exact same time.</p>
+
+    <p>First, standardising stateful stores on open databases such as PostgreSQL, codifying networks and object locks in portable Terraform modules, and isolating PII inside a clean sovereign vault removes hyperscaler lock-in. Just twelve days after Nigeria&rsquo;s 1 January deadline, the <a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" target="_blank" rel="noopener"><strong>EU Data Act (Regulation (EU) 2023/2854, Article 29)</strong></a> eliminates cloud switching and egress fees on <strong>12 January 2027</strong>, underscoring the same global direction: regulated technology teams can no longer afford stateful workloads bound irreversibly to a single foreign region or vendor.</p>
+
+    <p>Second, separating sovereign data planes from stateless static edges shrinks cross-border latency, lowers public-cloud bandwidth spend, and shields local payment switches when subsea cables or hyperscale control planes falter. Compliance becomes significantly easier to defend once portability is built directly into the infrastructure layout.</p>
+
+    <aside class="ref-box" aria-label="Primary standards and technical references"><div class="ref-label">Primary Standards &amp; Verified Technical References</div><ul><li><span class="ref-org">CBN CIRCULAR</span><a href="https://www.cbn.gov.ng/" target="_blank" rel="noopener">Central Bank of Nigeria, Circular No. PSS/DIR/PUB/CIR/001/004 (15 June 2026): Market Structure, Data Localisation, UBO Disclosure &amp; Systemic Oversight</a></li><li><span class="ref-org">NDPC NIGERIA</span><a href="https://ndpc.gov.ng/" target="_blank" rel="noopener">Nigeria Data Protection Act (NDPA) 2023 &amp; General Application and Implementation Directive (GAID) 2025</a></li><li><span class="ref-org">ISO/IEC 27701</span><a href="https://www.iso.org/standard/71670.html" target="_blank" rel="noopener">Security techniques, Privacy Information Management Systems (PIMS) requirements and guidance</a></li><li><span class="ref-org">ISO 22301:2019</span><a href="https://www.iso.org/standard/75106.html" target="_blank" rel="noopener">Security and resilience, Business continuity management systems requirements (dual-site recovery)</a></li><li><span class="ref-org">NIST SP 800-57</span><a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" target="_blank" rel="noopener">Recommendation for Key Management Part 1 Rev. 5: Cryptographic Key Custody &amp; Lifecycle Boundaries</a></li><li><span class="ref-org">EU DATA ACT</span><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" target="_blank" rel="noopener">Regulation (EU) 2023/2854 Article 29: Cloud Switching &amp; Egress Charge Elimination (Effective 12 Jan 2027)</a></li></ul></aside>
+
+    <div class="art-cta glass">
+      <h3>Close Data Localisation, NDPA &amp; ISO 27701 Gaps in 12 Days</h3>
+      <p>HOUSE603 maps offshore PII leakage vectors, builds deterministic egress and log-scrubbing controls, and delivers an audit-ready CBN and NDPA residency blueprint in a fixed-scope 12-Day Readiness Sprint.</p>
+      <a class="btn btn-primary" href="../../services.html#sprints">Scope a Localisation &amp; Privacy Sprint &rarr;</a>
+    </div>
+  </div>
+
+  <div class="adslot adslot--rect" data-ad-zone="post-article" aria-label="Advertisement"></div>
+
+  <div class="related"><div class="r-label">Keep reading</div><div class="rcards">
+    <a class="glass rcard" href="../when-the-cloud-goes-dark/"><span class="rc-cat">Cloud Infrastructure</span><h4>When the Cloud Goes Dark: Microsoft&rsquo;s Outage, AWS and Google Precedents</h4></a>
+    <a class="glass rcard" href="../gdpr-iso-27701-pims-data-mapping/"><span class="rc-cat">Data Protection</span><h4>Practical Data Mapping and RoPA Automation for ISO/IEC 27701 and GDPR</h4></a>
+  </div></div>
+</article></div></main>
+
+<footer><div class="foot-top"><img src="../../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a><a href="https://www.linkedin.com/company/house603/" target="_blank" rel="noopener" aria-label="HOUSE603 on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.02a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.4c0-3.24-1.73-4.75-4.04-4.75-1.86 0-2.7 1.02-3.17 1.74V8.5H9.86c.04.96 0 11.5 0 11.5h3.37v-6.42c0-.34.03-.69.13-.93.27-.69.89-1.4 1.93-1.4 1.37 0 1.91 1.04 1.91 2.57V20h3.38v-6.6h-.14z"/></svg></a></div></div><div class="foot-nav"><a href="../../">Home</a><a href="../../about.html">About</a><a href="../../services.html">Services</a><a href="https://projects.house603.com/" target="_blank" rel="noopener">Selected Works &#8599;</a><a href="../../articles/">Articles</a><a href="../../contact.html">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; BN: 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer>
+
+<div class="modal" id="ctaModal"><div class="glass modal-card"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3>Let's begin</h3><p>How would you like to reach us?</p><a class="btn btn-primary" href="../../contact.html">Send a message</a><a class="btn btn-wa" href="https://wa.me/2348090259050?text=Hello%20HOUSE603%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate", "alternativeHeadline": "Why Moving Your Primary Database Onshore Is Only Half the Job, Where Offshore Shadow Leakage Hides, and a Split-Plane Architecture for Sovereign Compliance", "description": "Engineering blueprint for the January 1, 2027 CBN payment data localisation deadline under Circular PSS/DIR/PUB/CIR/001/004, covering shadow offshore PII leakage, split-plane residency, domestic HSM key custody, and 17-day vs. 90-day cutover triage.", "image": "https://house603.com/og-image.png", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://house603.com/technuggets/cbn-2027-data-localisation-architecture/"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".quick-answer p"]}, "about": [{"@type": "Thing", "name": "Data localization", "sameAs": "https://en.wikipedia.org/wiki/Data_localization"}, {"@type": "Thing", "name": "Cloud computing", "sameAs": "https://en.wikipedia.org/wiki/Cloud_computing"}], "mentions": [{"@type": "Thing", "name": "Central Bank of Nigeria"}, {"@type": "Thing", "name": "Nigeria Data Protection Act"}, {"@type": "Thing", "name": "ISO/IEC 27701"}], "author": {"@type": "Person", "@id": "https://house603.com/#omobolade", "name": "Omobolade Odeniyi", "alternateName": "Bolade Odeniyi", "jobTitle": "Lead Contributor", "hasCredential": ["ISO/IEC 27001", "ISO/IEC 27701", "ISO/IEC 42001"], "url": "https://house603.com/about.html#leadership", "worksFor": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures"}}, "publisher": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures", "logo": {"@type": "ImageObject", "url": "https://house603.com/apple-touch-icon.png"}, "url": "https://house603.com/", "sameAs": ["https://www.facebook.com/house603", "https://www.linkedin.com/company/house603/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does CBN Circular PSS/DIR/PUB/CIR/001/004 require by January 1, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Issued on 15 June 2026, CBN Circular PSS/DIR/PUB/CIR/001/004 requires all licensed Nigerian payment system participants (DMBs, MFBs, MMOs, PSBs, switching companies, PSSPs, PTSPs, and Super Agents) to store and manage payment transaction data, linked customer PII (BVN, NIN, KYC), logs, backups, and administrative controls locally within Nigeria by 1 January 2027."}}, {"@type": "Question", "name": "Is moving only the primary production database to a Lagos Tier-III data centre sufficient?", "acceptedAnswer": {"@type": "Answer", "text": "No. Moving primary tables onshore still leaves common shadow leakage vectors intact, including external APM crash trackers capturing request payloads, cross-region cloud snapshots, offshore KMS master keys, unfiltered fraud webhooks, offshore contractor exports, and CDN edge caching of authenticated receipts."}}, {"@type": "Question", "name": "How can engineering teams use global static CDNs without violating payment data localisation?", "acceptedAnswer": {"@type": "Answer", "text": "Teams should implement a split-plane topology: cache only static versioned frontend bundles at CDN edges, enforce Cache-Control: private, no-store on all /api/* and receipt routes, and route observability through a domestic OpenTelemetry scrubber using opaque customer_token UUIDs."}}, {"@type": "Question", "name": "What are the highest-priority controls before January 1, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Teams should complete a rapid BVN/NIN and payment log inventory, migrate snapshots and audit logs to domestic Tier-III storage, strip PII from external APM and webhook pipelines, lock production egress behind explicit allowlists, verify UBO records, and schedule full dual-site domestic DR failover drills."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://house603.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://house603.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Data Localisation Is No Longer Theoretical", "item": "https://house603.com/technuggets/cbn-2027-data-localisation-architecture/"}]}</script>
+<script src="../../article-page.js?v=qa604"></script>
+</body></html>
