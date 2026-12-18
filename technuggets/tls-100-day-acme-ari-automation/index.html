@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9118555801196013"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09"><meta name="description" content="Engineering guide for CA/Browser Forum Ballot SC-081v3 reducing TLS certificate lifetimes to 100 days on 15 March 2027 and 47 days by 2029: ACME ARI (RFC 9773), dual-CA failover, OCSP retirement, and a Python stdlib fleet audit gate."><title>From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027 | HOUSE603</title><link rel="canonical" href="https://house603.com/technuggets/tls-100-day-acme-ari-automation/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="author" content="Omobolade Odeniyi, HOUSE603 Ventures"><meta name="keywords" content="CA/Browser Forum Ballot SC-081v3, 100-day TLS certificate 2027, 47-day certificate 2029, ACME Renewal Information RFC 9773, Certbot ARI systemd timer, 10-day DCV reuse, OCSP shutdown CRL, dual-CA failover, DNS-01 CNAME delegation"><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta property="og:type" content="article"><meta property="og:url" content="https://house603.com/technuggets/tls-100-day-acme-ari-automation/"><meta property="og:title" content="From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027"><meta property="og:description" content="Why CA/Browser Forum Ballot SC-081v3 breaks manual certificate renewals, how ACME ARI (RFC 9773) replaces brittle cron jobs, and a dual-CA architecture built for 10-day DCV reuse."><meta property="og:image" content="https://house603.com/og-image.png"><meta property="og:site_name" content="HOUSE603"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027"><meta name="twitter:description" content="Preparing production TLS fleets for the 15 March 2027 100-day limit under Ballot SC-081v3 with ACME ARI (RFC 9773), delegated DNS-01, and zero-downtime reloads."><meta name="twitter:image" content="https://house603.com/og-image.png"><link rel="stylesheet" href="../../styles.css?v=qa603"><link rel="stylesheet" href="../../article.css?v=qa604"><link rel="alternate" type="application/atom+xml" title="HOUSE603 Engineering Field Notes" href="https://house603.com/feed.xml"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});gtag('set','ads_data_redaction',true);window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9118555801196013" crossorigin="anonymous"></script></head><body>
+<div id="prog" class="prog"></div><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+<nav class="bar" id="nav"><a href="../../" aria-label="HOUSE603 home"><img class="logo" src="../../logo.png" alt="HOUSE603"></a><ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../services.html">Services</a></li><li><a href="../../articles/" class="active">Articles</a></li><li><a href="../../contact.html">Contact</a></li><li><a href="#" class="navcta" data-cta>Work with us</a></li></ul><button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></nav>
+
+<main class="article-main"><div class="wrap"><article class="article">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep">/</span><a href="../../articles/">Articles</a><span class="sep">/</span><span class="here">Web Architecture</span></nav>
+  <span class="kicker">Web Architecture &middot; Automated PKI</span>
+  <h1>From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027</h1>
+  <p class="article-sub" style="font-size:clamp(17px,2.2vw,20px);line-height:1.4;color:var(--soft);margin-top:-10px;margin-bottom:20px">Why CA/Browser Forum Ballot SC-081v3 Breaks Manual Certificate Renewals, How ACME ARI (RFC 9773) Replaces Brittle Cron Jobs, and a Dual-CA Architecture Built for 10-Day DCV Reuse</p>
+  <div class="byline"><span class="avatar">OO</span><span class="who"><b><a href="../../about.html#leadership" style="color:inherit;text-decoration:none">Omobolade Odeniyi</a></b><span>Lead Contributor, HOUSE603 &middot; ISO/IEC 27001, 27701, 42001</span></span></div>
+  <div class="meta-line">Published 18 Dec 2026 &middot; 10 min read</div>
+
+<aside class="quick-answer"><div class="qa-label">Quick answer (Executive summary)</div><p>Under <strong>CA/Browser Forum Ballot SC-081v3</strong> (adopted 11 April 2025), maximum validity for publicly trusted TLS certificates already dropped from 398 days to <strong>200 days</strong> on 15 March 2026. On <strong>15 March 2027</strong>, now 87 days away, the ceiling halves again to <strong>100 days</strong>, followed by <strong>47 days</strong> with a <strong>10-day Domain Control Validation (DCV) reuse limit</strong> on 15 March 2029. Surviving that curve without midnight outages requires retiring manual ticket renewals, fixed 30-day cron scripts, and legacy OCSP stapling (after Let&rsquo;s Encrypt shut down its OCSP responders on 6 August 2025). Replace them with an <strong>ACME Renewal Information (ARI, IETF RFC 9773)</strong> client polling once or twice daily over randomized timers, delegated <code>_acme-challenge</code> CNAME DNS-01 validation, dual-CA failover, atomic <code>nginx -t</code> reload hooks, and automated expiry telemetry in CI.</p></aside>
+
+  <div class="article-body">
+    <p>Most production engineering teams treated the move from 398-day to 200-day TLS certificates in March 2026 as a minor operational bump. If your organisation renewed commercial wildcard certificates twice a year through a procurement ticket and a calendar reminder, surviving 200 days felt tedious but manageable.</p>
+
+    <p>That margin disappears in <strong>87 days</strong>. On <strong>15 March 2027</strong>, Phase 2 of <strong>CA/Browser Forum Ballot SC-081v3</strong> drops maximum publicly trusted TLS certificate lifetimes to <strong>100 days</strong> (roughly 99 effective days once inclusive boundary accounting is applied). Even teams already running 90-day Let&rsquo;s Encrypt setups are not immune: the same ballot shrinks Domain Control Validation (<code>DCV</code>) reuse to <strong>100 days</strong> in March 2027 and compresses the final Phase 3 target in March 2029 down to <strong>47-day certificates</strong> and <strong>10-day DCV reuse</strong>. Combined with the 2025 publication of <strong>IETF RFC 9773</strong> (ACME Renewal Information) and the permanent shutdown of Let&rsquo;s Encrypt&rsquo;s OCSP responders on <strong>6 August 2025</strong>, legacy web server TLS playbooks are structurally out of date.</p>
+
+    <p>This briefing walks through the exact SC-081v3 schedule, the five real-world failure modes that take down APIs and customer portals under shorter lifetimes, a dual-CA reference architecture wired for atomic reloads, ready-to-deploy <code>systemd</code> and hook configurations, a zero-dependency Python fleet audit script for CI, and a realistic 87-day rollout plan.</p>
+
+    <nav class="toc-box" aria-label="Table of contents"><div class="toc-label">On this page</div><ol><li><a href="#s1"><span class="toc-num">01.</span><span>The CA/Browser Forum SC-081v3 Schedule (and Why DCV Reuse Is the Hidden Trap)</span></a></li><li><a href="#s2"><span class="toc-num">02.</span><span>Five Production Failure Modes Exposed by 100-Day and 47-Day Lifetimes</span></a></li><li><a href="#s3"><span class="toc-num">03.</span><span>Reference Architecture: Zero-Downtime Automated TLS Lifecycle (ACME ARI + Dual-CA)</span></a></li><li><a href="#s4"><span class="toc-num">04.</span><span>Production Configs: Randomized systemd ARI Timer, Atomic Reload Hook, and Delegated DNS-01</span></a></li><li><a href="#s5"><span class="toc-num">05.</span><span>Auditing Your Live TLS Fleet Before March 2027 (Python Stdlib Gate)</span></a></li><li><a href="#s6"><span class="toc-num">06.</span><span>An 87-Day Rollout Plan Before 15 March 2027 (and Future-Proofing for 2029)</span></a></li></ol></nav>
+
+    <h2 id="s1">1. The CA/Browser Forum SC-081v3 Schedule (and Why DCV Reuse Is the Hidden Trap)</h2>
+
+    <p>On <strong>11 April 2025</strong>, the CA/Browser Forum passed <strong>Ballot SC-081v3</strong> (<em>&ldquo;Introduce Schedule of Reducing Validity and Data Reuse Periods&rdquo;</em>). The rule binds every Certificate Authority (CA) trusted in public browser and operating system root stores. Internal Private PKI certificates used solely for east-west service meshes or corporate VPN roots remain outside SC-081v3 scope, so teams do not need to re-architect internal mTLS trust chains just to satisfy public browser policy.</p>
+
+    <p>For every public-facing website, API gateway, ingress controller, webhook endpoint, and SaaS custom-domain proxy, however, the phased timeline is strict:</p>
+
+    <div class="table-wrap">
+      <table class="article-table">
+        <caption>CA/Browser Forum Ballot SC-081v3 Phased Reduction Schedule for Publicly Trusted TLS Certificates</caption>
+        <thead>
+          <tr>
+            <th scope="col">Phase</th>
+            <th scope="col">Effective Date</th>
+            <th scope="col">Max Certificate Validity</th>
+            <th scope="col">Max DCV Reuse Period</th>
+            <th scope="col">Typical Renewal Cadence &amp; Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-title">Legacy Baseline</span><span class="cell-desc">Retired 15 Mar 2026</span></td>
+            <td>Prior to 15 Mar 2026</td>
+            <td>398 days</td>
+            <td>398 days</td>
+            <td>Annual manual ticketing survived; one DNS TXT update per year per domain</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Phase 1 (Active)</span><span class="cell-desc">In effect today</span></td>
+            <td>15 Mar 2026</td>
+            <td>200 days</td>
+            <td>200 days</td>
+            <td>Semi-annual (~133-day renewal target); manual workflows begin slipping on forgotten subdomains</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Phase 2 (87 Days Out)</span><span class="cell-desc">Next hard deadline</span></td>
+            <td><strong>15 Mar 2027</strong></td>
+            <td><strong>100 days</strong></td>
+            <td><strong>100 days</strong></td>
+            <td>Quarterly (~66-day renewal target); annual commercial renewals and spreadsheet trackers break completely</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Phase 3 (End State)</span><span class="cell-desc">Full automation floor</span></td>
+            <td>15 Mar 2029</td>
+            <td>47 days</td>
+            <td><strong>10 days</strong></td>
+            <td>Monthly (~30-day target with 17-day retry buffer); every issuance requires a fresh DCV check</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Notice the column most slide decks gloss over: <strong>Domain Control Validation (DCV) reuse</strong>. Historically, a CA could cache proof that you controlled <code>example.com</code> for 398 days. Even when an operations team rotated certificates every few months, manual DNS or email confirmation only ran once a year.</p>
+
+    <p>In Phase 2, DCV reuse drops to 100 days. By Phase 3 in March 2029, it drops to <strong>10 days</strong>. Because any automated monthly renewal happens roughly 30 days after issuance, virtually every single renewal in the fleet will trigger a brand-new domain validation challenge against live DNS or HTTP infrastructure. Choosing 47 days as the final ceiling was deliberate: it creates a monthly renewal rhythm while preserving a roughly 17-day retry window if an outage or DNS propagation glitch delays renewal.</p>
+
+    <p>Two adjacent industry changes make 2027 automation cleaner than it was five years ago, provided you modernize your stack together. First, <strong>Let&rsquo;s Encrypt ended its OCSP service permanently on 6 August 2025</strong> (after serving roughly 340 billion requests per month) in favour of Certificate Revocation Lists (CRLs) and browser-side bulk lists like CRLite, closing a structural privacy leak where OCSP queries exposed visitor IP addresses and destinations to CAs. Second, Let&rsquo;s Encrypt made <strong>6-day short-lived certificates</strong> (160-hour validity, <code>shortlived</code> profile) generally available without OCSP or CRL URLs at all. Short lifetimes turn expiration itself into the revocation boundary.</p>
+
+    <h2 id="s2">2. Five Production Failure Modes Exposed by 100-Day and 47-Day Lifetimes</h2>
+
+    <p>When we audit web architecture and reverse-proxy stacks at HOUSE603, certificate outages rarely come from a broken cryptographic library. They come from five predictable operational shortcuts that stayed hidden under 398-day renewals:</p>
+
+    <div class="table-wrap">
+      <table class="article-table">
+        <caption>TLS Lifecycle Failure Matrix: Legacy Shortcuts vs. Deterministic Engineering Fixes</caption>
+        <thead>
+          <tr>
+            <th scope="col">Failure Mode</th>
+            <th scope="col">Why It Breaks in 2027 to 2029</th>
+            <th scope="col">Deterministic Engineering Fix</th>
+            <th scope="col">Audit Evidence Generated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-title">Manual Wildcard Tickets</span><span class="cell-desc">Email &amp; spreadsheet tracking</span></td>
+            <td>Renewing 4x to 12x per year across dozens of apex, API, and legacy appliances guarantees human misses</td>
+            <td>Automate 100% of public TLS via ACME (<code>RFC 8555</code>) clients wired directly into ingress, edge, and proxy nodes</td>
+            <td>Live inventory mapping every public FQDN to an automated ACME renewal unit</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Fixed 30-Day Cron Jobs</span><span class="cell-desc">Ignoring dynamic CA windows</span></td>
+            <td>Synchronised <code>0 0 * * *</code> renewals create thundering herds and miss emergency mass-revocation signals</td>
+            <td>Upgrade to <strong>ARI-capable</strong> clients (<code>Certbot 4.1.0+</code>, Caddy, lego, cert-manager) with randomized twice-daily timers</td>
+            <td><code>certbot-ari.timer</code> unit file &amp; logs confirming <code>renewalInfo</code> polling</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Apex DNS Admin API Tokens</span><span class="cell-desc">Over-privileged wildcard keys</span></td>
+            <td>Putting full production zone write keys on web servers turns a single host compromise into a full domain takeover</td>
+            <td>Point <code>_acme-challenge.&lt;host&gt;</code> via CNAME to a dedicated, isolated validation zone with scoped TXT-only credentials</td>
+            <td>DNS delegation record &amp; least-privilege IAM/DNS token scope policy</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Single-CA Dependency</span><span class="cell-desc">Rate limits or CA outage</span></td>
+            <td>Short lifetimes leave zero slack if one CA hits issuance stalls, policy pauses, or account rate limits during recovery</td>
+            <td>Pre-register a secondary ACME CA using External Account Binding (<code>EAB</code>) and test directory failover twice per year</td>
+            <td>Versioned dual-CA config &amp; recorded staging failover switchover drill log</td>
+          </tr>
+          <tr>
+            <td><span class="cell-title">Stale OCSP Stapling Directives</span><span class="cell-desc">Legacy Nginx &amp; Must-Staple</span></td>
+            <td>After the 6 Aug 2025 OCSP shutdown, missing OCSP URLs emit noisy warnings or cause hard failures with Must-Staple flags</td>
+            <td>Remove deprecated <code>OCSP Must-Staple</code> requests and audit <code>ssl_stapling</code> directives across non-OCSP certificate paths</td>
+            <td>Clean <code>nginx -t</code> output &amp; automated CI config grep verifying zero Must-Staple flags</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="adslot" data-ad-zone="mid-article" aria-label="Advertisement"></div>
+
+    <h2 id="s3">3. Reference Architecture: Zero-Downtime Automated TLS Lifecycle (ACME ARI + Dual-CA)</h2>
+
+    <p>Resilient TLS automation separates <strong>certificate negotiation</strong> from <strong>traffic termination</strong> and removes human credentials from the renewal path. The topology below handles Phase 2 (100-day certificates, 100-day DCV reuse), Phase 3 (47-day certificates, 10-day DCV reuse), and even opt-in 6-day short-lived profiles without altering application deployments:</p>
+
+    <figure>
+      <svg viewBox="0 0 820 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram showing an automated ACME control plane with RFC 9773 ARI polling, delegated DNS-01 CNAME validation, dual-CA failover, atomic nginx reload gate, retired broken patterns, and continuous fleet telemetry.">
+        <style>
+          .d-t{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#F3EEE4}
+          .d-s{font-family:'Hanken Grotesk',system-ui,sans-serif;fill:#C7BFB1}
+          .d-m{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#8B8375;letter-spacing:0.3px}
+          .d-r{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#EE6E1E;letter-spacing:0.6px}
+          .d-g{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#9fd39f;letter-spacing:0.6px}
+          .d-b{font-family:'JetBrains Mono',ui-monospace,monospace;fill:#ff8a8e;letter-spacing:0.5px}
+        </style>
+        <rect width="820" height="448" rx="16" fill="#141210" stroke="#252321" stroke-width="1.5"/>
+
+        <rect x="24" y="24" width="388" height="400" rx="12" fill="#1A1816" stroke="rgba(159,211,159,0.34)" stroke-width="1.5"/>
+        <text class="d-g" x="42" y="52" font-size="10" font-weight="700">AUTOMATED ACME CONTROL PLANE</text>
+        <text class="d-s" x="42" y="71" font-size="11.5">SC-081v3 Ready (100d &#8594; 47d &#8594; 6d Profiles)</text>
+
+        <rect x="42" y="90" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="114" font-size="12.5" font-weight="600">1. Randomized ARI Poller (RFC 9773)</text>
+        <text class="d-m" x="56" y="133" font-size="9.5">2x daily systemd timer &#183; Honors suggestedWindow</text>
+
+        <rect x="42" y="160" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="184" font-size="12.5" font-weight="600">2. Delegated DNS-01 &amp; HTTP-01 Solver</text>
+        <text class="d-m" x="56" y="203" font-size="9.5">_acme-challenge CNAME &#8594; isolated TXT-only zone</text>
+
+        <rect x="42" y="230" width="352" height="58" rx="8" fill="#1E221E" stroke="#2B3A2B"/>
+        <text class="d-t" x="56" y="254" font-size="12.5" font-weight="600">3. Dual-CA Failover Directory</text>
+        <text class="d-m" x="56" y="273" font-size="9.5">Primary: Let's Encrypt &#183; Secondary: EAB Backup CA</text>
+
+        <rect x="42" y="300" width="352" height="106" rx="8" fill="rgba(159,211,159,0.10)" stroke="rgba(159,211,159,0.38)"/>
+        <text class="d-g" x="56" y="325" font-size="10.5" font-weight="700">CONTINUOUS FLEET TELEMETRY</text>
+        <text class="d-s" x="56" y="346" font-size="11.5">Active TLS Probe + CI Lifetime Gate</text>
+        <text class="d-m" x="56" y="368" font-size="9.5">Alerts at 33% remaining life (percent, not fixed days)</text>
+        <text class="d-m" x="56" y="388" font-size="9.5">Flags issued validity &gt; 100 days before Mar 2027</text>
+
+        <rect x="434" y="24" width="362" height="196" rx="12" fill="#1A1816" stroke="rgba(238,110,30,0.42)" stroke-width="1.5"/>
+        <text class="d-r" x="452" y="52" font-size="10" font-weight="700">ATOMIC EDGE RELOAD GATE</text>
+        <text class="d-s" x="452" y="71" font-size="11.5">Zero-Downtime Certificate Swap</text>
+
+        <rect x="452" y="90" width="326" height="52" rx="8" fill="#221E1C" stroke="#3D3128"/>
+        <text class="d-t" x="466" y="112" font-size="12" font-weight="600">1. Verify Chain &amp; Proxy Preflight</text>
+        <text class="d-m" x="466" y="130" font-size="9.5">openssl verify + nginx -t before touching live workers</text>
+
+        <rect x="452" y="152" width="326" height="52" rx="8" fill="#221E1C" stroke="#3D3128"/>
+        <text class="d-t" x="466" y="174" font-size="12" font-weight="600">2. Graceful Worker Drain Reload</text>
+        <text class="d-m" x="466" y="192" font-size="9.5">systemctl reload nginx &#183; zero dropped handshakes</text>
+
+        <rect x="434" y="236" width="362" height="86" rx="12" fill="rgba(232,25,31,0.11)" stroke="rgba(232,25,31,0.48)" stroke-width="1.5"/>
+        <text class="d-b" x="452" y="262" font-size="10" font-weight="700">BROKEN PATTERNS TO RETIRE</text>
+        <text class="d-s" x="452" y="284" font-size="11.5">Manual tickets, fixed 30-day cron jobs</text>
+        <text class="d-m" x="452" y="304" font-size="9.5">Apex DNS write tokens &#183; OCSP Must-Staple flags</text>
+
+        <rect x="434" y="338" width="362" height="86" rx="12" fill="#1A1816" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+        <text class="d-t" x="452" y="364" font-size="12" font-weight="600">Short-Lived &amp; PQC-Ready Defaults</text>
+        <text class="d-s" x="452" y="384" font-size="11">ECDSA P-256 keys &#183; Optional 6-day profile</text>
+        <text class="d-m" x="452" y="404" font-size="9.5">CRL/CRLite friendly &#183; zero OCSP responder drag</text>
+      </svg>
+      <figcaption>Automated TLS lifecycle topology: Combining randomized RFC 9773 ARI polling, delegated DNS-01 CNAME records, dual-CA failover, and atomic proxy reload checks.</figcaption>
+    </figure>
+
+    <p>One subtle monitoring rule deserves emphasis before you wire alerts: <strong>stop alerting on static day thresholds like &ldquo;30 days remaining.&rdquo;</strong> On a 47-day certificate, a 30-day alert fires the same week the certificate is issued; on a 6-day short-lived certificate, it fires immediately and permanently. Alert on <strong>percentage of total lifetime remaining</strong> instead (for example, warning at 30% remaining life and paging at 15% remaining life), computed directly from <code>(notAfter - now) / (notAfter - notBefore)</code>.</p>
+
+    <h2 id="s4">4. Production Configs: Randomized systemd ARI Timer, Atomic Reload Hook, and Delegated DNS-01</h2>
+
+    <p><strong>IETF RFC 9773</strong> (published 17 June 2025) introduces a dedicated ACME <code>renewalInfo</code> endpoint that lets the CA return a dynamic <code>suggestedWindow</code> (<code>start</code> and <code>end</code> timestamps) plus an optional <code>explanationURL</code> when an early replacement is advised. <strong>Certbot 4.1.0+</strong>, <strong>Caddy</strong>, <strong>lego</strong>, and modern <strong>cert-manager</strong> releases implement ARI natively, but they can only honour urgent renewal windows as quickly as your local scheduler invokes them.</p>
+
+    <p>Replace weekly or midnight-pinned cron jobs with a twice-daily randomized <code>systemd</code> timer and a defensive deploy hook that validates the new key pair and proxy syntax before reloading workers:</p>
+
+    <pre><code># /etc/systemd/system/certbot-ari.timer
+# Runs twice daily with a 1-hour random jitter to prevent thundering herds
+[Unit]
+Description=Run Certbot with RFC 9773 ARI renewalInfo checks twice daily
+
+[Timer]
+OnCalendar=*-*-* 02,14:00:00
+RandomizedDelaySec=3600
+Persistent=true
+
+[Install]
+WantedBy=timers.target</code></pre>
+
+    <pre><code>#!/usr/bin/env bash
+# /etc/letsencrypt/renewal-hooks/deploy/10-nginx-reload.sh
+# Atomic preflight before graceful Nginx worker drain (chmod 0750)
+set -euo pipefail
+
+: "${RENEWED_LINEAGE:?RENEWED_LINEAGE must be set by ACME client}"
+
+# 1. Confirm certificate parses cleanly and matches private key
+openssl x509 -in "${RENEWED_LINEAGE}/fullchain.pem" -noout -checkend 86400 &gt;/dev/null
+CERT_PUB=$(openssl x509 -in "${RENEWED_LINEAGE}/cert.pem" -noout -pubkey | openssl sha256)
+KEY_PUB=$(openssl pkey -in "${RENEWED_LINEAGE}/privkey.pem" -pubout | openssl sha256)
+if [[ "${CERT_PUB}" != "${KEY_PUB}" ]]; then
+  echo "TLS deploy abort: cert and private key mismatch in ${RENEWED_LINEAGE}" &gt;&amp;2
+  exit 1
+fi
+
+# 2. Validate Nginx syntax prior to graceful zero-downtime reload
+nginx -t
+systemctl reload nginx</code></pre>
+
+    <p>For wildcard certificates and internal hosts unreachable over public port 80, use <code>DNS-01</code> with <strong>CNAME delegation</strong> rather than handing a production DNS administrator token to every edge node. Create one record in your main zone:</p>
+
+    <pre><code>_acme-challenge.api.example.com.  300  IN  CNAME  api-acme.validation-zone.example.net.</code></pre>
+
+    <p>Store only the narrowly scoped DNS API token that can modify <code>TXT</code> records inside <code>validation-zone.example.net</code> on your ACME runner. Even if that runner is compromised, an attacker cannot alter your apex <code>A</code>, <code>MX</code>, <code>SPF</code>, or <code>DMARC</code> records.</p>
+
+    <p>Finally, clean up legacy OCSP configuration across affected Nginx virtual hosts. Because Let&rsquo;s Encrypt stopped embedding OCSP responder URLs ahead of its 6 August 2025 shutdown, directives like <code>ssl_stapling on;</code> and <code>ssl_stapling_verify on;</code> produce warning logs on affected chains, and requesting the deprecated <code>OCSP Must-Staple</code> extension causes issuance failures. Leave stapling enabled only for commercial CAs that explicitly advertise active OCSP responders, and remove it cleanly where CRL/CRLite or short-lived profiles are used.</p>
+
+    <h2 id="s5">5. Auditing Your Live TLS Fleet Before March 2027 (Python Stdlib Gate)</h2>
+
+    <p>Before changing renewal schedules, inventory every public hostname your team operates, including forgotten marketing subdomains, webhook listeners, and third-party SaaS vanity domains. This zero-dependency Python 3 script checks live TLS handshakes over Python&rsquo;s standard library, calculates both total issued validity and percentage remaining, flags any certificate exceeding the <strong>100-day SC-081v3 Phase 2 limit</strong>, and exits non-zero so you can drop it straight into a scheduled GitHub Actions or GitLab CI health check:</p>
+
+    <pre><code>#!/usr/bin/env python3
+"""tls_sc081_audit.py - stdlib TLS fleet gate for Ballot SC-081v3 (100-day limit)."""
+from __future__ import annotations
+
+import datetime as dt
+import socket
+import ssl
+import sys
+
+MAX_VALIDITY_DAYS = 100  # Phase 2 effective 15 March 2027 (set 47 for 2029 check)
+MIN_REMAINING_PCT = 30.0
+MIN_REMAINING_DAYS = 15.0
+
+
+def inspect_host(host: str, port: int = 443, timeout: float = 10.0) -&gt; dict:
+    ctx = ssl.create_default_context()
+    with socket.create_connection((host, port), timeout=timeout) as sock:
+        with ctx.wrap_socket(sock, server_hostname=host) as tls:
+            cert = tls.getpeercert()
+            proto = tls.version()
+
+    not_before = dt.datetime.strptime(cert["notBefore"], "%b %d %H:%M:%S %Y %Z").replace(tzinfo=dt.timezone.utc)
+    not_after = dt.datetime.strptime(cert["notAfter"], "%b %d %H:%M:%S %Y %Z").replace(tzinfo=dt.timezone.utc)
+    now = dt.datetime.now(dt.timezone.utc)
+
+    total_days = (not_after - not_before).total_seconds() / 86400.0
+    rem_days = (not_after - now).total_seconds() / 86400.0
+    rem_pct = (rem_days / total_days * 100.0) if total_days &gt; 0 else 0.0
+
+    issues = []
+    if total_days &gt; MAX_VALIDITY_DAYS:
+        issues.append(f"validity {total_days:.1f}d exceeds {MAX_VALIDITY_DAYS}d cap")
+    if rem_pct &lt; MIN_REMAINING_PCT and rem_days &lt; MIN_REMAINING_DAYS:
+        issues.append(f"expiring soon ({rem_days:.1f}d / {rem_pct:.1f}% left)")
+
+    return {
+        "host": host,
+        "tls": proto,
+        "total_days": total_days,
+        "rem_days": rem_days,
+        "rem_pct": rem_pct,
+        "issues": issues,
+    }
+
+
+def main(hosts: list[str]) -&gt; int:
+    if not hosts:
+        print("Usage: tls_sc081_audit.py host1.example.com [host2.example.com ...]", file=sys.stderr)
+        return 2
+
+    failures = 0
+    for host in hosts:
+        try:
+            r = inspect_host(host)
+            status = "PASS" if not r["issues"] else "FAIL"
+            if r["issues"]:
+                failures += 1
+            detail = "; ".join(r["issues"]) if r["issues"] else "SC-081v3 Phase 2 ready"
+            print(f"[{status}] {r['host']} | {r['tls']} | life={r['total_days']:.1f}d | rem={r['rem_days']:.1f}d ({r['rem_pct']:.1f}%) | {detail}")
+        except Exception as exc:
+            failures += 1
+            print(f"[FAIL] {host} | handshake/parse error: {exc}")
+
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))</code></pre>
+
+    <p>Run it weekly against your full public hostname list. For 2029 readiness testing, temporarily lower <code>MAX_VALIDITY_DAYS</code> to <code>47</code> on staging environments to surface every appliance, load balancer, or vendor SaaS integration that still issues multi-month certificates manually.</p>
+
+    <h2 id="s6">6. An 87-Day Rollout Plan Before 15 March 2027 (and Future-Proofing for 2029)</h2>
+
+    <p>With 87 calendar days between <strong>18 December 2026</strong> and <strong>15 March 2027</strong>, teams do not need a risky weekend rip-and-replace. Execute the transition across three bounded phases:</p>
+
+    <ol>
+      <li><strong>Days 1 to 21 (Fleet Discovery &amp; OCSP Cleanup):</strong> Export every public DNS record, CDN distribution, API gateway, and appliance certificate; run <code>tls_sc081_audit.py</code> to flag hosts still carrying 200-day or manually provisioned certificates; remove deprecated <code>OCSP Must-Staple</code> extensions and stale <code>ssl_stapling</code> warnings; and convert static day-based expiry alerts to percentage-of-lifetime rules.</li>
+      <li><strong>Days 22 to 55 (Upgrade to RFC 9773 ARI Clients &amp; Delegated DNS-01):</strong> Upgrade edge ACME clients to ARI-capable releases (<code>Certbot 4.1.0+</code>, Caddy, lego, or cert-manager); move wildcard validation behind delegated <code>_acme-challenge</code> CNAME records into an isolated TXT-only DNS zone; deploy the randomized twice-daily <code>systemd</code> timer and atomic <code>nginx -t</code> reload hook; and adopt ECDSA P-256 keys by default for faster handshakes and smaller chains.</li>
+      <li><strong>Days 56 to 87 (Dual-CA Failover Drill &amp; 47-Day Stress Simulation):</strong> Pre-register a secondary ACME CA (using External Account Binding where required), execute a rehearsed staging switchover proving certificates reissue and reload cleanly without dropped connections, and move non-critical staging hosts onto a shorter issuance profile (such as a 6-day or 30-day cycle) so your monitoring and retry paths prove themselves long before the <strong>15 March 2029</strong> 47-day / 10-day DCV deadline arrives.</li>
+    </ol>
+
+    <p>Automated certificate rotation pairs directly with <a href="../api-security-hardening-guide/">hardened API auth boundaries</a> and <a href="../zero-downtime-deployment/">reversible proxy reload pipelines</a>. Once your TLS control plane runs unattended with verified failover and percentage-based alerting, shrinking validity windows stop feeling like regulatory deadlines and become routine background hygiene.</p>
+
+    <aside class="ref-box" aria-label="Primary standards and technical references"><div class="ref-label">Primary Standards &amp; Verified Technical References</div><ul><li><span class="ref-org">CA/B FORUM</span><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" target="_blank" rel="noopener">Ballot SC-081v3 (11 April 2025): Schedule of Reducing Validity and Data Reuse Periods (200d, 100d, 47d &amp; 10d DCV)</a></li><li><span class="ref-org">IETF RFC 9773</span><a href="https://www.rfc-editor.org/rfc/rfc9773" target="_blank" rel="noopener">Automated Certificate Management Environment (ACME) Renewal Information (ARI) Extension (June 2025)</a></li><li><span class="ref-org">IETF RFC 8555</span><a href="https://www.rfc-editor.org/rfc/rfc8555" target="_blank" rel="noopener">Automatic Certificate Management Environment (ACME) Core Protocol Specification</a></li><li><span class="ref-org">NIST SP 800-52R2</span><a href="https://csrc.nist.gov/pubs/sp/800/52/r2/final" target="_blank" rel="noopener">Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations</a></li><li><span class="ref-org">LET'S ENCRYPT</span><a href="https://letsencrypt.org/2024/12/05/ending-ocsp/" target="_blank" rel="noopener">Ending OCSP Support in 2025: Permanent Shutdown (6 August 2025) and Transition to CRLs</a></li><li><span class="ref-org">NGINX DOCS</span><a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html" target="_blank" rel="noopener">Module ngx_http_ssl_module: TLS Protocol, Certificate Chain, and Graceful Reload Reference</a></li></ul></aside>
+
+    <div class="art-cta glass">
+      <h3>Automate TLS, Reverse Proxies &amp; Edge Hardening in 12 Days</h3>
+      <p>HOUSE603 audits live certificate fleets, deploys RFC 9773 ARI automation with delegated DNS-01 and dual-CA failover, and rehearses zero-downtime proxy reloads inside a fixed-scope 12-Day Cloud &amp; API Hardening Sprint.</p>
+      <a class="btn btn-primary" href="../../services.html#sprints">Scope a 12-Day Hardening Sprint &rarr;</a>
+    </div>
+  </div>
+
+  <div class="adslot adslot--rect" data-ad-zone="post-article" aria-label="Advertisement"></div>
+
+  <div class="related"><div class="r-label">Keep reading</div><div class="rcards">
+    <a class="glass rcard" href="../api-security-hardening-guide/"><span class="rc-cat">Web Architecture</span><h4>API Security Hardening in Production: Auth Boundaries, Rate Limits, and Schema Validation</h4></a>
+    <a class="glass rcard" href="../zero-downtime-deployment/"><span class="rc-cat">Systems Management</span><h4>The Zero-Downtime Deployment Checklist for Small Teams</h4></a>
+  </div></div>
+</article></div></main>
+
+<footer><div class="foot-top"><img src="../../logo.png" alt="HOUSE603"><div class="socials"><a href="https://www.facebook.com/house603" target="_blank" rel="noopener" aria-label="HOUSE603 on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 3h-2.6C10.5 3 9.4 4.4 9.4 6.4V9H7.2v3h2.2v9h3.1v-9h2.3l.4-3h-2.7V6.8c0-.6.3-.9 1-.9H15V3z"/></svg></a><a href="https://www.linkedin.com/company/house603/" target="_blank" rel="noopener" aria-label="HOUSE603 on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.02a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.4c0-3.24-1.73-4.75-4.04-4.75-1.86 0-2.7 1.02-3.17 1.74V8.5H9.86c.04.96 0 11.5 0 11.5h3.37v-6.42c0-.34.03-.69.13-.93.27-.69.89-1.4 1.93-1.4 1.37 0 1.91 1.04 1.91 2.57V20h3.38v-6.6h-.14z"/></svg></a></div></div><div class="foot-nav"><a href="../../">Home</a><a href="../../about.html">About</a><a href="../../services.html">Services</a><a href="https://projects.house603.com/" target="_blank" rel="noopener">Selected Works &#8599;</a><a href="../../articles/">Articles</a><a href="../../contact.html">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div><div class="foot-tag">Project Management &middot; Digital Transformation &middot; Information Security</div><div class="foot-bot"><span>&copy; <span id="yr"></span> HOUSE603 Ventures &middot; BN: 6878220</span><span><a href="https://house603.com">house603.com</a> &middot; <a href="mailto:info@house603.com">info@house603.com</a></span></div></footer>
+
+<div class="modal" id="ctaModal"><div class="glass modal-card"><button class="modal-close" id="modalClose" aria-label="Close">&times;</button><h3>Let's begin</h3><p>How would you like to reach us?</p><a class="btn btn-primary" href="../../contact.html">Send a message</a><a class="btn btn-wa" href="https://wa.me/2348090259050?text=Hello%20HOUSE603%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027", "alternativeHeadline": "Why CA/Browser Forum Ballot SC-081v3 Breaks Manual Certificate Renewals, How ACME ARI (RFC 9773) Replaces Brittle Cron Jobs, and a Dual-CA Architecture Built for 10-Day DCV Reuse", "description": "Engineering guide for CA/Browser Forum Ballot SC-081v3 reducing publicly trusted TLS certificate lifetimes to 100 days on 15 March 2027 and 47 days by 2029, covering ACME ARI (RFC 9773), dual-CA failover, OCSP shutdown cleanup, and CI auditing.", "image": "https://house603.com/og-image.png", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://house603.com/technuggets/tls-100-day-acme-ari-automation/"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".quick-answer p"]}, "about": [{"@type": "Thing", "name": "Transport Layer Security", "sameAs": "https://en.wikipedia.org/wiki/Transport_Layer_Security"}, {"@type": "Thing", "name": "Automated Certificate Management Environment", "sameAs": "https://en.wikipedia.org/wiki/Automated_Certificate_Management_Environment"}], "mentions": [{"@type": "Thing", "name": "CA/Browser Forum"}, {"@type": "Thing", "name": "Let's Encrypt"}, {"@type": "Thing", "name": "Public key infrastructure"}], "author": {"@type": "Person", "@id": "https://house603.com/#omobolade", "name": "Omobolade Odeniyi", "alternateName": "Bolade Odeniyi", "jobTitle": "Lead Contributor", "hasCredential": ["ISO/IEC 27001", "ISO/IEC 27701", "ISO/IEC 42001"], "url": "https://house603.com/about.html#leadership", "worksFor": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures"}}, "publisher": {"@type": "Organization", "@id": "https://house603.com/#org", "name": "HOUSE603 Ventures", "logo": {"@type": "ImageObject", "url": "https://house603.com/apple-touch-icon.png"}, "url": "https://house603.com/", "sameAs": ["https://www.facebook.com/house603", "https://www.linkedin.com/company/house603/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What changes under CA/Browser Forum Ballot SC-081v3 on 15 March 2027?", "acceptedAnswer": {"@type": "Answer", "text": "On 15 March 2027, maximum validity for publicly trusted TLS certificates drops from 200 days to 100 days, and maximum Domain Control Validation (DCV) reuse drops from 200 days to 100 days. Phase 3 on 15 March 2029 reduces maximum validity to 47 days and DCV reuse to 10 days. Internal Private PKI certificates are excluded."}}, {"@type": "Question", "name": "What is ACME Renewal Information (ARI) in IETF RFC 9773?", "acceptedAnswer": {"@type": "Answer", "text": "Published in June 2025, RFC 9773 adds a renewalInfo endpoint to ACME (RFC 8555) so Certificate Authorities can publish dynamic suggested renewal windows and trigger early renewals during mass-revocation events. Clients such as Certbot 4.1.0+, Caddy, lego, and cert-manager should poll ARI once or twice daily via randomized timers."}}, {"@type": "Question", "name": "Why should engineering teams remove OCSP Must-Staple and audit ssl_stapling?", "acceptedAnswer": {"@type": "Answer", "text": "Let's Encrypt permanently shut down its OCSP responders on 6 August 2025 in favour of CRLs and short-lived certificates that omit OCSP and CRL URLs entirely. Retaining Must-Staple breaks certificate issuance, and legacy ssl_stapling directives emit warnings when certificates carry no OCSP responder URL."}}, {"@type": "Question", "name": "How should TLS expiry alerts be configured for 100-day, 47-day, or 6-day certificates?", "acceptedAnswer": {"@type": "Answer", "text": "Replace fixed day thresholds such as 30 days remaining with percentage-of-lifetime alerts calculated as (notAfter minus now) divided by (notAfter minus notBefore), for example warning at 30 percent remaining life and paging at 15 percent remaining life."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://house603.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://house603.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Zero-Downtime TLS Automation Before March 2027", "item": "https://house603.com/technuggets/tls-100-day-acme-ari-automation/"}]}</script>
+<script src="../../article-page.js?v=qa604"></script>
+</body></html>

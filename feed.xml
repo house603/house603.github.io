@@ -5,13 +5,21 @@
   <link href="https://house603.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://house603.com/articles/" rel="alternate" type="text/html"/>
   <id>https://house603.com/articles/</id>
-  <updated>2026-12-15T09:00:00Z</updated>
+  <updated>2026-12-18T09:00:00Z</updated>
   <author>
     <name>Omobolade Odeniyi</name>
     <uri>https://house603.com/about.html#leadership</uri>
   </author>
   <rights>Copyright (c) 2026 HOUSE603 Ventures (BN: 6878220)</rights>
 
+  <entry>
+    <title>From 200 Days to 100 to 47: Engineering Zero-Downtime TLS Automation Before March 2027</title>
+    <link href="https://house603.com/technuggets/tls-100-day-acme-ari-automation/" rel="alternate" type="text/html"/>
+    <id>https://house603.com/technuggets/tls-100-day-acme-ari-automation/</id>
+    <published>2026-12-18T09:00:00Z</published>
+    <updated>2026-12-18T09:00:00Z</updated>
+    <summary>Engineering guide for CA/Browser Forum Ballot SC-081v3 reducing TLS certificate lifetimes to 100 days on 15 March 2027 and 47 days by 2029: ACME ARI (RFC 9773), dual-CA failover, OCSP retirement, and a Python stdlib fleet audit gate.</summary>
+  </entry>
   <entry>
     <title>Data Localisation Is No Longer Theoretical: Engineering for the January 1, 2027 CBN Mandate</title>
     <link href="https://house603.com/technuggets/cbn-2027-data-localisation-architecture/" rel="alternate" type="text/html"/>
